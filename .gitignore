@@ -3,4 +3,6 @@ __pycache__/
 *.py[cd]
 checkpoint_db/
 created_projects/
+logs/
+logs/
 .env
