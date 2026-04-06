@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>output_code_2.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<p>훌륭한 설계안입니다! 제시된 개념적 설계와 MVP 기준에 맞춰 MoodTune 파이썬 CLI 애플리케이션의 작동하는 코드를 작성해 보겠습니다.</p>
+<hr>
+<h3 id="moodtune-python-cli-%EC%95%B1-%EC%BD%94%EB%93%9C">MoodTune Python CLI 앱 코드</h3>
+<p>본 코드는 다음을 포함합니다:</p>
+<ol>
+<li><strong><code>songs.json</code> 파일:</strong> 음악 데이터베이스 역할을 할 JSON 파일.</li>
+<li><strong>주요 Python 모듈:</strong>
+<ul>
+<li><code>MoodTuneApp</code>: 전체 애플리케이션 흐름 제어.</li>
+<li><code>MoodAnalyzer</code>: 사용자 기분 입력 처리 및 표준화.</li>
+<li><code>MusicDatabase</code>: <code>songs.json</code> 로드 및 음악 검색.</li>
+<li><code>RecommendationEngine</code>: 기분 기반 음악 추천 로직.</li>
+<li><code>MusicPlayer</code>: 음악 정보 출력, 로컬 재생 (<code>playsound</code>), YouTube 링크 열기 (<code>webbrowser</code>).</li>
+</ul>
+</li>
+<li><strong>설치 안내:</strong> 필요한 라이브러리 설치 방법.</li>
+<li><strong>사용 방법:</strong> 앱 실행 및 상호작용 방법.</li>
+</ol>
+<hr>
+<h4 id="1-songsjson-%ED%8C%8C%EC%9D%BC-%EC%83%9D%EC%84%B1">1. <code>songs.json</code> 파일 생성</h4>
+<p>프로젝트 루트 디렉토리에 <code>songs.json</code> 파일을 생성하고 다음 내용을 붙여넣으세요.
+(로컬 MP3 파일 경로는 예시이며, 실제 파일이 없어도 앱은 작동하지만 로컬 재생은 되지 않습니다. <code>music</code> 폴더를 만들고 실제 MP3 파일을 넣어보실 수 있습니다.)</p>
+<pre class="hljs"><code><div>[
+    {
+        <span class="hljs-attr">"id"</span>: <span class="hljs-string">"1001"</span>,
+        <span class="hljs-attr">"title"</span>: <span class="hljs-string">"Sunshine Serenade"</span>,
+        <span class="hljs-attr">"artist"</span>: <span class="hljs-string">"Happy Tunes"</span>,
+        <span class="hljs-attr">"genre"</span>: [<span class="hljs-string">"Pop"</span>, <span class="hljs-string">"Acoustic"</span>],
+        <span class="hljs-attr">"mood_tags"</span>: [<span class="hljs-string">"HAPPY"</span>, <span class="hljs-string">"CALM"</span>, <span class="hljs-string">"UPBEAT"</span>],
+        <span class="hljs-attr">"file_path"</span>: <span class="hljs-string">"./music/sunshine_serenade.mp3"</span>,
+        <span class="hljs-attr">"youtube_link"</span>: <span class="hljs-string">"https://www.youtube.com/watch?v=dQw4w9WgXcQ"</span>,
+        <span class="hljs-attr">"description"</span>: <span class="hljs-string">"밝고 따뜻한 햇살 같은 음악으로 하루를 시작해보세요."</span>
+    },
+    {
+        <span class="hljs-attr">"id"</span>: <span class="hljs-string">"1002"</span>,
+        <span class="hljs-attr">"title"</span>: <span class="hljs-string">"Rainy Day Blues"</span>,
+        <span class="hljs-attr">"artist"</span>: <span class="hljs-string">"Melancholy Melody"</span>,
+        <span class="hljs-attr">"genre"</span>: [<span class="hljs-string">"Ballad"</span>, <span class="hljs-string">"Blues"</span>],
+        <span class="hljs-attr">"mood_tags"</span>: [<span class="hljs-string">"SAD"</span>, <span class="hljs-string">"CALM"</span>, <span class="hljs-string">"MELANCHOLY"</span>],
+        <span class="hljs-attr">"file_path"</span>: <span class="hljs-string">"./music/rainy_day_blues.mp3"</span>,
+        <span class="hljs-attr">"youtube_link"</span>: <span class="hljs-string">"https://www.youtube.com/watch?v=moSFLNqU4f0"</span>,
+        <span class="hljs-attr">"description"</span>: <span class="hljs-string">"비 오는 날, 따뜻한 차 한 잔과 함께 듣기 좋은 감성 발라드."</span>
+    },
+    {
+        <span class="hljs-attr">"id"</span>: <span class="hljs-string">"1003"</span>,
+        <span class="hljs-attr">"title"</span>: <span class="hljs-string">"Adrenaline Rush"</span>,
+        <span class="hljs-attr">"artist"</span>: <span class="hljs-string">"Power Beats"</span>,
+        <span class="hljs-attr">"genre"</span>: [<span class="hljs-string">"Electronic"</span>, <span class="hljs-string">"Dance"</span>],
+        <span class="hljs-attr">"mood_tags"</span>: [<span class="hljs-string">"ENERGIZED"</span>, <span class="hljs-string">"HAPPY"</span>, <span class="hljs-string">"UPBEAT"</span>],
+        <span class="hljs-attr">"file_path"</span>: <span class="hljs-string">"./music/adrenaline_rush.mp3"</span>,
+        <span class="hljs-attr">"youtube_link"</span>: <span class="hljs-string">"https://www.youtube.com/watch?v=ZXy1qI5Rz1g"</span>,
+        <span class="hljs-attr">"description"</span>: <span class="hljs-string">"에너지가 필요할 때! 심장을 울리는 강렬한 비트."</span>
+    },
+    {
+        <span class="hljs-attr">"id"</span>: <span class="hljs-string">"1004"</span>,
+        <span class="hljs-attr">"title"</span>: <span class="hljs-string">"Peaceful Moment"</span>,
+        <span class="hljs-attr">"artist"</span>: <span class="hljs-string">"Zen Sounds"</span>,
+        <span class="hljs-attr">"genre"</span>: [<span class="hljs-string">"Ambient"</span>, <span class="hljs-string">"New Age"</span>],
+        <span class="hljs-attr">"mood_tags"</span>: [<span class="hljs-string">"CALM"</span>, <span class="hljs-string">"PEACEFUL"</span>, <span class="hljs-string">"RELAXED"</span>],
+        <span class="hljs-attr">"file_path"</span>: <span class="hljs-string">"./music/peaceful_moment.mp3"</span>,
+        <span class="hljs-attr">"youtube_link"</span>: <span class="hljs-string">"https://www.youtube.com/watch?v=F0yU7L0u2QY"</span>,
+        <span class="hljs-attr">"description"</span>: <span class="hljs-string">"고요하고 평화로운 순간을 위한 배경 음악."</span>
+    },
+    {
+        <span class="hljs-attr">"id"</span>: <span class="hljs-string">"1005"</span>,
+        <span class="hljs-attr">"title"</span>: <span class="hljs-string">"Morning Jolt"</span>,
+        <span class="hljs-attr">"artist"</span>: <span class="hljs-string">"Wake Up Crew"</span>,
+        <span class="hljs-attr">"genre"</span>: [<span class="hljs-string">"Pop"</span>, <span class="hljs-string">"Funk"</span>],
+        <span class="hljs-attr">"mood_tags"</span>: [<span class="hljs-string">"ENERGIZED"</span>, <span class="hljs-string">"HAPPY"</span>],
+        <span class="hljs-attr">"file_path"</span>: <span class="hljs-string">"./music/morning_jolt.mp3"</span>,
+        <span class="hljs-attr">"youtube_link"</span>: <span class="hljs-string">"https://www.youtube.com/watch?v=E_M176d63N0"</span>,
+        <span class="hljs-attr">"description"</span>: <span class="hljs-string">"아침잠을 깨우는 활기찬 멜로디!"</span>
+    },
+    {
+        <span class="hljs-attr">"id"</span>: <span class="hljs-string">"1006"</span>,
+        <span class="hljs-attr">"title"</span>: <span class="hljs-string">"Deep Contemplation"</span>,
+        <span class="hljs-attr">"artist"</span>: <span class="hljs-string">"Thoughtful Tones"</span>,
+        <span class="hljs-attr">"genre"</span>: [<span class="hljs-string">"Classical"</span>, <span class="hljs-string">"Instrumental"</span>],
+        <span class="hljs-attr">"mood_tags"</span>: [<span class="hljs-string">"SAD"</span>, <span class="hljs-string">"CALM"</span>, <span class="hljs-string">"CONTEMPLATIVE"</span>],
+        <span class="hljs-attr">"file_path"</span>: <span class="hljs-string">"./music/deep_contemplation.mp3"</span>,
+        <span class="hljs-attr">"youtube_link"</span>: <span class="hljs-string">"https://www.youtube.com/watch?v=9_d8yYh52rY"</span>,
+        <span class="hljs-attr">"description"</span>: <span class="hljs-string">"깊은 생각에 잠길 때 듣기 좋은 차분한 곡."</span>
+    }
+]
+</div></code></pre>
+<hr>
+<h4 id="2-moodtunepy-%ED%8C%8C%EC%9D%BC-%EC%83%9D%EC%84%B1">2. <code>moodtune.py</code> 파일 생성</h4>
+<p>프로젝트 루트 디렉토리에 <code>moodtune.py</code> 파일을 생성하고 다음 코드를 붙여넣으세요.</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> webbrowser
+<span class="hljs-keyword">import</span> os
+<span class="hljs-keyword">import</span> threading
+<span class="hljs-keyword">import</span> time
+
+<span class="hljs-comment"># playsound 라이브러리는 백그라운드에서 실행되기 위한 약간의 트릭이 필요합니다.</span>
+<span class="hljs-comment"># 직접적인 제어(일시정지, 재개)는 어렵고, 재생 후 종료 또는 다음 곡으로 넘어가는 방식으로 구현합니다.</span>
+<span class="hljs-comment"># 더 정교한 오디오 제어를 위해서는 pydub, pygame.mixer 등이 더 적합합니다.</span>
+<span class="hljs-keyword">from</span> playsound <span class="hljs-keyword">import</span> playsound
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MusicDatabase</span>:</span>
+    <span class="hljs-string">"""
+    음악 데이터를 로드하고 관리하며, 기분 태그에 따라 음악을 검색합니다.
+    """</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self, db_path=<span class="hljs-string">'songs.json'</span>)</span>:</span>
+        self.db_path = db_path
+        self.music_data = self._load_music_data()
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">_load_music_data</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-string">"""JSON 파일에서 음악 데이터를 로드합니다."""</span>
+        <span class="hljs-keyword">try</span>:
+            <span class="hljs-keyword">with</span> open(self.db_path, <span class="hljs-string">'r'</span>, encoding=<span class="hljs-string">'utf-8'</span>) <span class="hljs-keyword">as</span> f:
+                <span class="hljs-keyword">return</span> json.load(f)
+        <span class="hljs-keyword">except</span> FileNotFoundError:
+            print(<span class="hljs-string">f"오류: '<span class="hljs-subst">{self.db_path}</span>' 파일을 찾을 수 없습니다. 음악 데이터베이스가 필요합니다."</span>)
+            <span class="hljs-keyword">return</span> []
+        <span class="hljs-keyword">except</span> json.JSONDecodeError:
+            print(<span class="hljs-string">f"오류: '<span class="hljs-subst">{self.db_path}</span>' 파일이 유효한 JSON 형식이 아닙니다."</span>)
+            <span class="hljs-keyword">return</span> []
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_all_music</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-string">"""모든 음악 데이터를 반환합니다."""</span>
+        <span class="hljs-keyword">return</span> self.music_data
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_music_by_mood_tag</span><span class="hljs-params">(self, mood_tag)</span>:</span>
+        <span class="hljs-string">"""주어진 기분 태그를 포함하는 음악 목록을 반환합니다."""</span>
+        <span class="hljs-keyword">return</span> [
+            song <span class="hljs-keyword">for</span> song <span class="hljs-keyword">in</span> self.music_data
+            <span class="hljs-keyword">if</span> mood_tag <span class="hljs-keyword">in</span> song.get(<span class="hljs-string">'mood_tags'</span>, [])
+        ]
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MoodAnalyzer</span>:</span>
+    <span class="hljs-string">"""
+    사용자 입력 기분을 표준화된 기분 카테고리로 변환합니다.
+    """</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-comment"># 사용자가 입력할 수 있는 키워드와 표준 기분 매핑</span>
+        self.mood_mappings = {
+            <span class="hljs-string">"행복"</span>: <span class="hljs-string">"HAPPY"</span>, <span class="hljs-string">"신남"</span>: <span class="hljs-string">"HAPPY"</span>, <span class="hljs-string">"즐거움"</span>: <span class="hljs-string">"HAPPY"</span>, <span class="hljs-string">"기쁨"</span>: <span class="hljs-string">"HAPPY"</span>,
+            <span class="hljs-string">"슬픔"</span>: <span class="hljs-string">"SAD"</span>, <span class="hljs-string">"우울"</span>: <span class="hljs-string">"SAD"</span>, <span class="hljs-string">"멜랑꼴리"</span>: <span class="hljs-string">"SAD"</span>, <span class="hljs-string">"침울"</span>: <span class="hljs-string">"SAD"</span>,
+            <span class="hljs-string">"차분"</span>: <span class="hljs-string">"CALM"</span>, <span class="hljs-string">"평화"</span>: <span class="hljs-string">"CALM"</span>, <span class="hljs-string">"고요"</span>: <span class="hljs-string">"CALM"</span>, <span class="hljs-string">"휴식"</span>: <span class="hljs-string">"CALM"</span>,
+            <span class="hljs-string">"에너지"</span>: <span class="hljs-string">"ENERGIZED"</span>, <span class="hljs-string">"활기"</span>: <span class="hljs-string">"ENERGIZED"</span>, <span class="hljs-string">"신나는"</span>: <span class="hljs-string">"ENERGIZED"</span>, <span class="hljs-string">"파워"</span>: <span class="hljs-string">"ENERGIZED"</span>
+        }
+        <span class="hljs-comment"># 사용자가 선택할 수 있는 표준 기분 목록 (정렬된 키)</span>
+        self.standard_mood_options = sorted(list(set(self.mood_mappings.values())))
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">analyze_mood</span><span class="hljs-params">(self, user_input)</span>:</span>
+        <span class="hljs-string">"""
+        사용자 입력을 분석하여 표준화된 기분 카테고리를 반환합니다.
+        숫자 입력 (선택지) 또는 텍스트 키워드 매칭을 지원합니다.
+        """</span>
+        user_input = user_input.strip().lower()
+
+        <span class="hljs-comment"># 1. 숫자 입력 (선택지) 처리</span>
+        <span class="hljs-keyword">if</span> user_input.isdigit():
+            <span class="hljs-keyword">try</span>:
+                choice_index = int(user_input) - <span class="hljs-number">1</span>
+                <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= choice_index &lt; len(self.standard_mood_options):
+                    <span class="hljs-keyword">return</span> self.standard_mood_options[choice_index]
+            <span class="hljs-keyword">except</span> ValueError:
+                <span class="hljs-keyword">pass</span> <span class="hljs-comment"># 숫자가 아니거나 범위를 벗어나면 다음 로직으로 넘어감</span>
+
+        <span class="hljs-comment"># 2. 텍스트 키워드 매칭 처리</span>
+        <span class="hljs-keyword">for</span> keyword, standard_mood <span class="hljs-keyword">in</span> self.mood_mappings.items():
+            <span class="hljs-keyword">if</span> keyword <span class="hljs-keyword">in</span> user_input:
+                <span class="hljs-keyword">return</span> standard_mood
+
+        <span class="hljs-comment"># 3. 직접 표준 기분 입력 처리 (예: "HAPPY"라고 직접 입력)</span>
+        <span class="hljs-keyword">if</span> user_input.upper() <span class="hljs-keyword">in</span> self.standard_mood_options:
+            <span class="hljs-keyword">return</span> user_input.upper()
+
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span> <span class="hljs-comment"># 매칭되는 기분이 없을 경우</span>
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_mood_prompt</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-string">"""사용자에게 기분 입력을 위한 프롬프트 메시지를 생성합니다."""</span>
+        options_str = <span class="hljs-string">", "</span>.join(
+            <span class="hljs-string">f"<span class="hljs-subst">{i+<span class="hljs-number">1</span>}</span>. <span class="hljs-subst">{mood.capitalize()}</span>"</span> <span class="hljs-keyword">for</span> i, mood <span class="hljs-keyword">in</span> enumerate(self.standard_mood_options)
+        )
+        <span class="hljs-keyword">return</span> (
+            <span class="hljs-string">"오늘 당신의 기분은 어떠신가요? "</span>
+            <span class="hljs-string">"(예: 행복, 슬픔, 신남, 차분 등 자유롭게 입력하거나, 다음 중 하나를 선택하세요: "</span>
+            <span class="hljs-string">f"<span class="hljs-subst">{options_str}</span>)\n&gt; "</span>
+        )
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">RecommendationEngine</span>:</span>
+    <span class="hljs-string">"""
+    기분 데이터를 기반으로 음악을 추천합니다.
+    """</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self, music_db)</span>:</span>
+        self.music_db = music_db
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">recommend_music</span><span class="hljs-params">(self, standard_mood, num_recommendations=<span class="hljs-number">3</span>)</span>:</span>
+        <span class="hljs-string">"""
+        표준화된 기분에 맞춰 음악을 추천합니다.
+        """</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> standard_mood:
+            <span class="hljs-keyword">return</span> []
+
+        <span class="hljs-comment"># 해당 기분 태그를 가진 모든 음악을 가져옵니다.</span>
+        matching_songs = self.music_db.get_music_by_mood_tag(standard_mood)
+
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> matching_songs:
+            print(<span class="hljs-string">f"'<span class="hljs-subst">{standard_mood}</span>' 기분에 맞는 음악을 찾을 수 없습니다."</span>)
+            <span class="hljs-keyword">return</span> []
+
+        <span class="hljs-comment"># 필터링된 음악 중에서 무작위로 추천 곡을 선정합니다.</span>
+        <span class="hljs-keyword">return</span> random.sample(
+            matching_songs,
+            min(len(matching_songs), num_recommendations)
+        )
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MusicPlayer</span>:</span>
+    <span class="hljs-string">"""
+    추천된 음악 정보를 출력하고, 로컬 파일 재생 또는 YouTube 링크를 엽니다.
+    """</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self)</span>:</span>
+        self.playback_thread = <span class="hljs-literal">None</span>
+        self.stop_event = threading.Event() <span class="hljs-comment"># 재생 중지 신호를 위한 이벤트</span>
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">_play_sound_target</span><span class="hljs-params">(self, file_path)</span>:</span>
+        <span class="hljs-string">"""playsound를 별도 스레드에서 실행하기 위한 타겟 함수."""</span>
+        <span class="hljs-keyword">try</span>:
+            playsound(file_path, block=<span class="hljs-literal">True</span>) <span class="hljs-comment"># block=True: 재생이 끝날 때까지 대기</span>
+        <span class="hljs-keyword">except</span> Exception <span class="hljs-keyword">as</span> e:
+            print(<span class="hljs-string">f"음악 재생 중 오류가 발생했습니다: <span class="hljs-subst">{e}</span>"</span>)
+        <span class="hljs-keyword">finally</span>:
+            self.stop_event.set() <span class="hljs-comment"># 재생이 끝나면 stop_event를 설정</span>
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">display_recommendations</span><span class="hljs-params">(self, music_list)</span>:</span>
+        <span class="hljs-string">"""추천된 음악 목록을 사용자에게 보기 좋게 출력합니다."""</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> music_list:
+            print(<span class="hljs-string">"추천할 음악이 없습니다."</span>)
+            <span class="hljs-keyword">return</span>
+
+        print(<span class="hljs-string">"\n당신의 기분에 맞춰 다음 음악을 추천합니다:"</span>)
+        <span class="hljs-keyword">for</span> i, song <span class="hljs-keyword">in</span> enumerate(music_list):
+            print(<span class="hljs-string">f"<span class="hljs-subst">{i+<span class="hljs-number">1</span>}</span>. <span class="hljs-subst">{song[<span class="hljs-string">'title'</span>]}</span> - <span class="hljs-subst">{song[<span class="hljs-string">'artist'</span>]}</span> (<span class="hljs-subst">{<span class="hljs-string">', '</span>.join(song[<span class="hljs-string">'genre'</span>])}</span>)"</span>)
+        print(<span class="hljs-string">"\n어떤 음악을 들으시겠습니까? (번호 입력 또는 '취소'/'q'):"</span>)
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_song_choice</span><span class="hljs-params">(self, music_list)</span>:</span>
+        <span class="hljs-string">"""사용자로부터 재생할 음악의 선택을 받습니다."""</span>
+        <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+            choice = input(<span class="hljs-string">"&gt; "</span>).strip()
+            <span class="hljs-keyword">if</span> choice.lower() <span class="hljs-keyword">in</span> [<span class="hljs-string">'취소'</span>, <span class="hljs-string">'q'</span>]:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+            <span class="hljs-keyword">if</span> choice.isdigit():
+                <span class="hljs-keyword">try</span>:
+                    index = int(choice) - <span class="hljs-number">1</span>
+                    <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= index &lt; len(music_list):
+                        <span class="hljs-keyword">return</span> music_list[index]
+                    <span class="hljs-keyword">else</span>:
+                        print(<span class="hljs-string">"유효하지 않은 번호입니다. 다시 입력해주세요."</span>)
+                <span class="hljs-keyword">except</span> ValueError:
+                    print(<span class="hljs-string">"숫자를 입력해주세요."</span>)
+            <span class="hljs-keyword">else</span>:
+                print(<span class="hljs-string">"유효하지 않은 입력입니다. 번호 또는 '취소'를 입력해주세요."</span>)
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_playback_method</span><span class="hljs-params">(self, song)</span>:</span>
+        <span class="hljs-string">"""사용자로부터 재생 방식을 선택받습니다."""</span>
+        options = []
+        <span class="hljs-keyword">if</span> song.get(<span class="hljs-string">'file_path'</span>) <span class="hljs-keyword">and</span> os.path.exists(song[<span class="hljs-string">'file_path'</span>]):
+            options.append(<span class="hljs-string">"1. 로컬 파일 재생"</span>)
+        <span class="hljs-keyword">if</span> song.get(<span class="hljs-string">'youtube_link'</span>):
+            options.append(<span class="hljs-string">"2. YouTube 링크 열기"</span>)
+
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> options:
+            print(<span class="hljs-string">"재생할 수 있는 방법이 없습니다. 다른 곡을 선택해주세요."</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+
+        print(<span class="hljs-string">f"\n'<span class="hljs-subst">{song[<span class="hljs-string">'title'</span>]}</span> - <span class="hljs-subst">{song[<span class="hljs-string">'artist'</span>]}</span>'을(를) 어떻게 들으시겠습니까?"</span>)
+        <span class="hljs-keyword">for</span> option <span class="hljs-keyword">in</span> options:
+            print(option)
+        print(<span class="hljs-string">"&gt; "</span>)
+
+        <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+            choice = input().strip()
+            <span class="hljs-keyword">if</span> choice == <span class="hljs-string">'1'</span> <span class="hljs-keyword">and</span> <span class="hljs-string">"1. 로컬 파일 재생"</span> <span class="hljs-keyword">in</span> options:
+                <span class="hljs-keyword">return</span> <span class="hljs-string">'local'</span>
+            <span class="hljs-keyword">elif</span> choice == <span class="hljs-string">'2'</span> <span class="hljs-keyword">and</span> <span class="hljs-string">"2. YouTube 링크 열기"</span> <span class="hljs-keyword">in</span> options:
+                <span class="hljs-keyword">return</span> <span class="hljs-string">'youtube'</span>
+            <span class="hljs-keyword">else</span>:
+                print(<span class="hljs-string">"유효하지 않은 선택입니다. 다시 입력해주세요."</span>)
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">play_music</span><span class="hljs-params">(self, song, method)</span>:</span>
+        <span class="hljs-string">"""선택된 방식으로 음악을 재생하거나 링크를 엽니다."""</span>
+        <span class="hljs-keyword">if</span> method == <span class="hljs-string">'local'</span>:
+            file_path = song.get(<span class="hljs-string">'file_path'</span>)
+            <span class="hljs-keyword">if</span> file_path <span class="hljs-keyword">and</span> os.path.exists(file_path):
+                print(<span class="hljs-string">f"'<span class="hljs-subst">{song[<span class="hljs-string">'title'</span>]}</span> - <span class="hljs-subst">{song[<span class="hljs-string">'artist'</span>]}</span>'을(를) 재생합니다..."</span>)
+                self.stop_event.clear() <span class="hljs-comment"># 이벤트 초기화</span>
+                self.playback_thread = threading.Thread(target=self._play_sound_target, args=(file_path,))
+                self.playback_thread.start()
+                <span class="hljs-comment"># 재생이 끝나거나 사용자가 종료할 때까지 대기</span>
+                <span class="hljs-keyword">while</span> <span class="hljs-keyword">not</span> self.stop_event.is_set():
+                    user_command = input(<span class="hljs-string">"재생 중... (q: 종료)\n&gt; "</span>).strip().lower()
+                    <span class="hljs-keyword">if</span> user_command == <span class="hljs-string">'q'</span>:
+                        <span class="hljs-comment"># playsound는 직접 중지 API가 없으므로, 스레드가 종료되기를 기다리거나</span>
+                        <span class="hljs-comment"># 다음 동작으로 넘어가야 합니다. 여기서는 사용자 입력 후 다음 로직으로 진행합니다.</span>
+                        print(<span class="hljs-string">"재생 종료를 요청했습니다. 잠시 후 다음 작업으로 넘어갑니다."</span>)
+                        <span class="hljs-keyword">break</span> <span class="hljs-comment"># 루프를 빠져나가 스레드가 자연스럽게 종료되도록 기다림</span>
+                    <span class="hljs-keyword">else</span>:
+                        print(<span class="hljs-string">"유효하지 않은 명령입니다. 'q'를 입력하여 종료하세요."</span>)
+                <span class="hljs-keyword">if</span> self.playback_thread <span class="hljs-keyword">and</span> self.playback_thread.is_alive():
+                    self.playback_thread.join(timeout=<span class="hljs-number">1</span>) <span class="hljs-comment"># 스레드가 종료될 때까지 최대 1초 대기</span>
+                self.playback_thread = <span class="hljs-literal">None</span>
+            <span class="hljs-keyword">else</span>:
+                print(<span class="hljs-string">f"로컬 파일 경로가 유효하지 않거나 파일을 찾을 수 없습니다: <span class="hljs-subst">{file_path}</span>"</span>)
+        <span class="hljs-keyword">elif</span> method == <span class="hljs-string">'youtube'</span>:
+            youtube_link = song.get(<span class="hljs-string">'youtube_link'</span>)
+            <span class="hljs-keyword">if</span> youtube_link:
+                print(<span class="hljs-string">f"'<span class="hljs-subst">{song[<span class="hljs-string">'title'</span>]}</span> - <span class="hljs-subst">{song[<span class="hljs-string">'artist'</span>]}</span>'의 YouTube 링크를 엽니다: <span class="hljs-subst">{youtube_link}</span>"</span>)
+                webbrowser.open(youtube_link)
+            <span class="hljs-keyword">else</span>:
+                print(<span class="hljs-string">"YouTube 링크를 찾을 수 없습니다."</span>)
+        <span class="hljs-keyword">else</span>:
+            print(<span class="hljs-string">"알 수 없는 재생 방식입니다."</span>)
+
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MoodTuneApp</span>:</span>
+    <span class="hljs-string">"""MoodTune 애플리케이션의 메인 클래스."""</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self)</span>:</span>
+        self.music_db = MusicDatabase()
+        self.mood_analyzer = MoodAnalyzer()
+        self.recommendation_engine = RecommendationEngine(self.music_db)
+        self.music_player = MusicPlayer()
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">run</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-string">"""애플리케이션을 실행합니다."""</span>
+        print(<span class="hljs-string">"환영합니다, MoodTune입니다!"</span>)
+        <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+            mood_input_prompt = self.mood_analyzer.get_mood_prompt()
+            user_mood_input = input(mood_input_prompt)
+
+            <span class="hljs-keyword">if</span> user_mood_input.lower() <span class="hljs-keyword">in</span> [<span class="hljs-string">'q'</span>, <span class="hljs-string">'exit'</span>, <span class="hljs-string">'종료'</span>]:
+                print(<span class="hljs-string">"MoodTune을 종료합니다. 이용해주셔서 감사합니다!"</span>)
+                <span class="hljs-keyword">break</span>
+
+            standard_mood = self.mood_analyzer.analyze_mood(user_mood_input)
+
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> standard_mood:
+                print(<span class="hljs-string">"죄송합니다, 당신의 기분을 이해할 수 없습니다. 다시 시도해주세요."</span>)
+                <span class="hljs-keyword">continue</span>
+
+            recommended_songs = self.recommendation_engine.recommend_music(standard_mood)
+
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> recommended_songs:
+                <span class="hljs-keyword">continue</span> <span class="hljs-comment"># 추천할 곡이 없으면 다시 기분 입력으로</span>
+
+            self.music_player.display_recommendations(recommended_songs)
+            selected_song = self.music_player.get_song_choice(recommended_songs)
+
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> selected_song:
+                print(<span class="hljs-string">"음악 선택을 취소했습니다. 다시 기분 입력을 해주세요."</span>)
+                <span class="hljs-keyword">continue</span>
+
+            playback_method = self.music_player.get_playback_method(selected_song)
+
+            <span class="hljs-keyword">if</span> playback_method:
+                self.music_player.play_music(selected_song, playback_method)
+            <span class="hljs-keyword">else</span>:
+                print(<span class="hljs-string">"선택한 음악을 재생할 수 없습니다. 다른 곡을 선택해주세요."</span>)
+
+            print(<span class="hljs-string">"\n다른 기분으로 음악을 추천받으시겠습니까? (y/n)"</span>)
+            continue_choice = input(<span class="hljs-string">"&gt; "</span>).strip().lower()
+            <span class="hljs-keyword">if</span> continue_choice != <span class="hljs-string">'y'</span>:
+                print(<span class="hljs-string">"MoodTune을 종료합니다. 이용해주셔서 감사합니다!"</span>)
+                <span class="hljs-keyword">break</span>
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
+    app = MoodTuneApp()
+    app.run()
+</div></code></pre>
+<hr>
+<h3 id="3-%EC%84%A4%EC%B9%98-%EC%95%88%EB%82%B4">3. 설치 안내</h3>
+<p>이 앱을 실행하려면 몇 가지 Python 라이브러리가 필요합니다. 터미널(명령 프롬프트)을 열고 다음 명령어를 입력하여 설치하세요:</p>
+<pre class="hljs"><code><div>pip install playsound
+</div></code></pre>
+<p><strong><code>playsound</code> 주의사항:</strong></p>
+<ul>
+<li><code>playsound</code>는 OS에 따라 추가적인 오디오 백엔드 라이브러리를 요구할 수 있습니다.
+<ul>
+<li><strong>Windows:</strong> 보통 추가 설치 없이 잘 작동합니다.</li>
+<li><strong>macOS:</strong> <code>brew install mpg123</code> 또는 <code>pip install PyObjC</code> 가 필요할 수 있습니다.</li>
+<li><strong>Linux:</strong> <code>sudo apt-get install python3-gi gir1.2-gst-plugins-base-1.0</code> (Debian/Ubuntu 계열) 또는 <code>pip install GObject PyGObject</code> 등 GStreamer 관련 패키지가 필요할 수 있습니다.</li>
+</ul>
+</li>
+<li><code>playsound</code>는 재생/정지/일시정지 등의 고급 제어 기능을 직접 제공하지 않습니다. 이 코드에서는 <code>threading</code>을 이용하여 백그라운드에서 재생하고, 사용자가 'q'를 입력하면 다음 단계로 넘어가 재생 스레드가 자연스럽게 종료되도록 유도하는 방식으로 구현했습니다. 더 정교한 오디오 제어가 필요하다면 <code>pydub</code>와 <code>simpleaudio</code> 또는 <code>pygame.mixer</code> 라이브러리를 고려해야 합니다.</li>
+</ul>
+<hr>
+<h3 id="4-%EC%82%AC%EC%9A%A9-%EB%B0%A9%EB%B2%95">4. 사용 방법</h3>
+<ol>
+<li>
+<p>위에서 생성한 <code>songs.json</code> 파일과 <code>moodtune.py</code> 파일이 같은 디렉토리에 있는지 확인합니다.</p>
+</li>
+<li>
+<p>(선택 사항) 로컬 MP3 재생을 테스트하려면, <code>music</code>이라는 폴더를 만들고 그 안에 실제 MP3 파일을 넣은 후 <code>songs.json</code>의 <code>file_path</code>를 해당 파일 경로로 수정하세요.</p>
+</li>
+<li>
+<p>터미널에서 해당 디렉토리로 이동하여 다음 명령어를 실행합니다:</p>
+<pre class="hljs"><code><div>python moodtune.py
+</div></code></pre>
+</li>
+<li>
+<p>앱이 시작되면, 화면에 표시되는 지시에 따라 현재 기분을 입력하거나 선택합니다.</p>
+</li>
+<li>
+<p>추천된 음악 목록이 표시되면, 듣고 싶은 음악의 번호를 입력합니다.</p>
+</li>
+<li>
+<p>로컬 파일로 재생할지, YouTube 링크를 열지 선택합니다.</p>
+</li>
+<li>
+<p>로컬 재생 중에는 'q'를 입력하여 재생 종료를 요청할 수 있습니다.</p>
+</li>
+<li>
+<p>재생 후, 다른 기분으로 계속할지 앱을 종료할지 선택합니다.</p>
+</li>
+</ol>
+<hr>
+<p>이 코드는 제시된 설계안의 MVP 요건을 충족하며, 향후 확장성을 고려하여 모듈화되어 있습니다. 이제 MoodTune 앱을 직접 실행하고 사용자의 기분에 맞는 음악을 추천받아보세요!</p>
+
+</body>
+</html>

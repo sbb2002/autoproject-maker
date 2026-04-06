@@ -1,0 +1,18 @@
+role: analyzer
+node: decision
+model: ollama
+prompt: |
+  기획안: {planner}
+  
+  위 기획을 구현하기 위해 아래 항목을 조사해줘. 현실적으로 구현하기 어려운 것을 기술하지 않아도 돼.
+  아래 YAML 형식으로만 출력해. 다른 텍스트는 포함하지 마.
+    frameworks: ["필요한 프레임워크/라이브러리 목록"]
+    external_apis:
+      - name: "API 이름"
+        auth_method: "인증 방식"
+        cost: "비용"
+        limitations: "제한 사항"
+    ]
+    difficulty: "예상 기술적 난이도 (상/중/하) + 이유"
+    technical_constraints: ["구현 시 주의해야 할 기술적 제약"]
+    implementation_order: ["추천 구현 순서"]

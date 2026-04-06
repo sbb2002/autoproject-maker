@@ -1,0 +1,29 @@
+role: dev_1
+node: base
+model: ollama
+prompt: |
+  기획안: {planner}
+  기술조사: {analyzer}
+  
+  위 기획을 구현하기 위한 개념적 설계를 아래 형식으로 작성해줘.
+  코드는 작성하지 마. 설계 문서만 작성해.
+  아래 YAML 형식으로만 출력해. 다른 텍스트는 포함하지 마.
+    components:
+      - name: "컴포넌트 이름"
+        description: "컴포넌트 설명"
+        layer: "프론트엔드/백엔드/데이터베이스 등"
+    data_flow:
+      - "데이터 흐름 설명 (예: 사용자 입력 -> API 호출 -> 데이터 처리 -> 결과 반환)"
+    external_dependencies:
+      - name: "의존성 이름 (예: YouTube API)"
+        type: "API/라이브러리/서비스 등"
+        description: "의존성 설명 및 역할"
+    pseudocode:
+      - method_name: "메서드 이름"
+        description: "메서드 설명"
+        pseudocode: |
+          # 의사코드 작성 (예: 입력 처리, API 호출, 데이터 변환 등)
+    interfaces:
+      - function_name: "함수 이름"
+        input_type: "입력 타입 (예: string, int, custom object 등)"
+        output_type: "출력 타입 (예: string, int, custom object 등)"

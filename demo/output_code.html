@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>output_code.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="moodtune-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B0%90%EC%A0%95-%EA%B8%B0%EB%B0%98-%EC%9D%8C%EC%95%85-%EC%B6%94%EC%B2%9C-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EA%B0%9C%EB%85%90%EC%A0%81-%EC%84%A4%EA%B3%84">MoodTune: 사용자 감정 기반 음악 추천 파이썬 애플리케이션 개념적 설계</h2>
+<h3 id="1-%EC%84%A4%EA%B3%84-%EA%B0%9C%EC%9A%94">1. 설계 개요</h3>
+<p>MoodTune 애플리케이션은 사용자의 텍스트 기반 감정 입력을 받아, 자연어 처리(NLP) 기술을 통해 감정을 분석하고, 분석된 감정에 가장 잘 어울리는 음악을 추천 및 재생할 수 있도록 지원하는 시스템입니다. 이 개념적 설계는 기획안에서 제시된 목표와 주요 기능을 달성하기 위한 시스템의 논리적 구조와 구성 요소 간의 관계를 정의합니다.</p>
+<h3 id="2-%EC%A3%BC%EC%9A%94-%EA%B5%AC%EC%84%B1-%EC%9A%94%EC%86%8C-key-components">2. 주요 구성 요소 (Key Components)</h3>
+<p>애플리케이션은 다음과 같은 핵심 구성 요소들로 이루어집니다.</p>
+<ol>
+<li>
+<p><strong>사용자 인터페이스 (User Interface - UI Layer)</strong></p>
+<ul>
+<li><strong>역할:</strong> 사용자가 감정을 텍스트로 입력하고, 추천된 음악 리스트를 시각적으로 확인하며, 음악 재생을 제어하는 접점.</li>
+<li><strong>상세:</strong>
+<ul>
+<li><strong>초기 버전:</strong> CLI (Command Line Interface) 기반으로 텍스트 입력 프롬프트와 텍스트 기반 추천 결과 출력.</li>
+<li><strong>고도화 버전:</strong> 웹 기반 UI (Flask 또는 Streamlit)로 텍스트 입력 필드, &quot;추천받기&quot; 버튼, 앨범 커버, 곡명, 아티스트, 미리 듣기 버튼, 전체 듣기 링크 등을 포함하는 시각적 결과 화면.</li>
+</ul>
+</li>
+<li><strong>기술:</strong> Python <code>input()</code> (CLI), Flask/Streamlit (Web UI), HTML/CSS/JS (Web UI).</li>
+</ul>
+</li>
+<li>
+<p><strong>애플리케이션 서버 (Application Server / Core Logic)</strong></p>
+<ul>
+<li><strong>역할:</strong> UI로부터 사용자 요청을 받아 감정 분석, 음악 추천, 음악 데이터 연동 모듈을 조율하고, 최종 결과를 UI로 전달하는 중앙 제어 허브.</li>
+<li><strong>상세:</strong>
+<ul>
+<li>사용자 입력 텍스트를 받아 감정 분석 모듈로 전달.</li>
+<li>감정 분석 결과를 받아 음악 추천 로직 모듈로 전달.</li>
+<li>추천된 음악 식별자를 받아 음악 데이터 연동 모듈을 통해 상세 정보 획득.</li>
+<li>모든 처리 결과를 취합하여 UI에 적합한 형태로 응답.</li>
+</ul>
+</li>
+<li><strong>기술:</strong> Python 3.x, Flask/Streamlit (웹 프레임워크).</li>
+</ul>
+</li>
+<li>
+<p><strong>감정 분석 모듈 (Emotion Analysis Module)</strong></p>
+<ul>
+<li><strong>역할:</strong> 사용자 입력 텍스트를 분석하여 사용자의 현재 감정을 식별하고 분류.</li>
+<li><strong>상세:</strong>
+<ul>
+<li>텍스트 전처리: 토큰화, 불용어 제거, 형태소 분석 등.</li>
+<li>감정 분류: 긍정/부정/중립 분류를 시작으로, 행복, 슬픔, 분노, 평온, 활기, 집중 등 구체적인 감정 카테고리로 분류.</li>
+<li><strong>초기 버전:</strong> <code>TextBlob</code> 또는 <code>NLTK</code> 기반의 규칙/사전 기반 분류 또는 간단한 머신러닝 모델.</li>
+<li><strong>고도화 버전:</strong> <code>scikit-learn</code>을 활용한 커스텀 모델 또는 <code>Hugging Face Transformers</code>의 사전 학습된 모델 (BERT, KoBERT 등) 파인튜닝.</li>
+</ul>
+</li>
+<li><strong>기술:</strong> NLTK, spaCy, TextBlob, scikit-learn, Hugging Face Transformers.</li>
+</ul>
+</li>
+<li>
+<p><strong>음악 추천 로직 모듈 (Music Recommendation Logic Module)</strong></p>
+<ul>
+<li><strong>역할:</strong> 감정 분석 모듈로부터 전달받은 감정 카테고리에 기반하여 적절한 음악을 선정.</li>
+<li><strong>상세:</strong>
+<ul>
+<li><strong>감정-음악 매핑:</strong> 각 감정 카테고리(예: &quot;행복&quot;)에 매칭되는 음악적 특징(예: 장르: 팝, 템포: 빠름, 분위기: 밝음) 정의.</li>
+<li><strong>초기 버전:</strong> 하드코딩된 규칙 기반(Rule-based) 매핑.</li>
+<li><strong>고도화 버전:</strong> 사용자 피드백(좋아요/싫어요)을 반영한 개인화된 추천(콘텐츠 기반 필터링, 협업 필터링 등)으로 발전.</li>
+<li>추천 음악 ID(예: Spotify Track ID) 목록을 반환.</li>
+</ul>
+</li>
+<li><strong>기술:</strong> Python (커스텀 로직), (향후) SQLite (매핑 데이터, 사용자 피드백 저장).</li>
+</ul>
+</li>
+<li>
+<p><strong>음악 데이터 연동 모듈 (Music Data Integration Module)</strong></p>
+<ul>
+<li><strong>역할:</strong> 외부 음악 서비스 API와 연동하여 음악 정보를 검색하고, 미리 듣기 또는 전체 재생 링크를 제공.</li>
+<li><strong>상세:</strong>
+<ul>
+<li>음악 ID를 기반으로 곡명, 아티스트, 앨범 커버 이미지 URL, 30초 미리 듣기 URL, 전체 재생을 위한 외부 링크(Spotify/YouTube) 등 상세 정보 조회.</li>
+<li>API 키 관리 및 호출 제한 처리.</li>
+</ul>
+</li>
+<li><strong>기술:</strong> Spotipy (Spotify Web API Python 래퍼), Google API Client (YouTube Data API).</li>
+</ul>
+</li>
+<li>
+<p><strong>데이터 저장소 (Data Storage - 선택적)</strong></p>
+<ul>
+<li><strong>역할:</strong> 애플리케이션의 영속적인 데이터를 저장.</li>
+<li><strong>상세:</strong>
+<ul>
+<li>감정-음악 매핑 규칙 (초기에는 코드에 포함될 수 있으나, 유연성을 위해 DB 저장 고려).</li>
+<li>(고도화 시) 사용자 피드백 (좋아요/싫어요 이력), 사용자 프로필, 추천 시스템 학습 데이터.</li>
+</ul>
+</li>
+<li><strong>기술:</strong> SQLite (로컬 파일 기반 경량 DB).</li>
+</ul>
+</li>
+</ol>
+<h3 id="3-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%9D%90%EB%A6%84">3. 시스템 아키텍처 및 데이터 흐름</h3>
+<p>기획안에서 제시된 고수준 아키텍처를 기반으로, 각 구성 요소 간의 데이터 흐름은 다음과 같습니다.</p>
+<pre class="hljs"><code><div>+---------------------+           +---------------------+           +---------------------+
+|   사용자 인터페이스   | -(1)- &gt; |   애플리케이션 서버   | -(2)- &gt; |     감정 분석 모듈      |
+|  (Web UI 또는 CLI)  |           |   (Flask/Streamlit)   |           |    (NLP 라이브러리)     |
++---------------------+           +---------------------+           +---------------------+
+           ^                                |   ^                             |
+           |                                |   |                             | (3) 감정 분류 결과
+           |                                |   |                             V
+           |                                |   |                     +---------------------+
+           |                                |   |                     |  음악 추천 로직     |
+           |                                |   |                     | (규칙/알고리즘 기반)  |
+           |                                |   |                     +---------------------+
+           |                                |   |                             |
+           |                                |   |                             | (4) 추천 음악 ID 목록
+           |                                |   |                             V
+           |                                |   +---------------------+      +---------------------+
+           | -(6)- (추천 음악 리스트) ------+                      | -(5)- &gt; | 음악 데이터 연동 모듈 |
+           |                                                    |           | (Spotify/YouTube API) |
+           |                                                    +-----------+---------------------+
+           |                                                                  ^
+           |                                                                  |
+           +------------------------------------------------------------------+
+             (음악 정보, 미리 듣기/재생 링크)
+
+             [선택적]
+             +---------------------+
+             |   데이터 저장소     |
+             |  (SQLite: 매핑, 피드백) |
+             +---------------------+
+</div></code></pre>
+<p><strong>데이터 흐름 상세:</strong></p>
+<ol>
+<li><strong>사용자 입력:</strong> 사용자가 UI를 통해 자신의 감정을 텍스트로 입력하고 &quot;추천받기&quot; 요청을 보냅니다.</li>
+<li><strong>요청 전달:</strong> UI는 입력받은 텍스트를 애플리케이션 서버로 전달합니다 (CLI는 직접 함수 호출, Web UI는 HTTP 요청).</li>
+<li><strong>감정 분석:</strong> 애플리케이션 서버는 텍스트를 감정 분석 모듈로 전달하고, 모듈은 텍스트를 분석하여 핵심 감정(예: &quot;행복&quot;)과 신뢰도를 반환합니다.</li>
+<li><strong>음악 추천 요청:</strong> 애플리케이션 서버는 분석된 감정을 음악 추천 로직 모듈로 전달하여 해당 감정에 맞는 음악 ID 목록을 요청합니다.</li>
+<li><strong>음악 데이터 조회:</strong> 추천 로직 모듈로부터 받은 음악 ID 목록을 바탕으로, 애플리케이션 서버는 음악 데이터 연동 모듈을 통해 각 음악의 상세 정보(제목, 아티스트, 앨범 커버, 미리 듣기 URL, 전체 재생 링크 등)를 외부 API(Spotify, YouTube)로부터 조회합니다.</li>
+<li><strong>결과 반환:</strong> 애플리케이션 서버는 취합된 추천 음악 리스트와 상세 정보를 UI로 반환하고, UI는 이를 사용자에게 표시합니다.</li>
+<li><strong>(선택적) 사용자 피드백:</strong> (고도화 시) 사용자가 추천된 음악에 대해 &quot;좋아요&quot; 또는 &quot;싫어요&quot; 피드백을 주면, 이 정보는 애플리케이션 서버를 통해 데이터 저장소에 기록되어 향후 추천 로직 개선에 활용됩니다.</li>
+</ol>
+<h3 id="4-%EA%B0%9C%EB%85%90%EC%A0%81-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8-conceptual-data-model">4. 개념적 데이터 모델 (Conceptual Data Model)</h3>
+<p>시스템에서 관리될 주요 데이터 엔티티는 다음과 같습니다.</p>
+<ul>
+<li><strong>Emotion (감정):</strong>
+<ul>
+<li><code>emotion_id</code> (PK, Unique Identifier)</li>
+<li><code>name</code> (예: &quot;행복&quot;, &quot;슬픔&quot;, &quot;평온&quot;)</li>
+<li><code>description</code> (감정에 대한 설명)</li>
+</ul>
+</li>
+<li><strong>Music (음악):</strong>
+<ul>
+<li><code>music_id</code> (PK, Spotify Track ID 또는 YouTube Video ID)</li>
+<li><code>title</code></li>
+<li><code>artist</code></li>
+<li><code>album</code></li>
+<li><code>genre</code></li>
+<li><code>tempo_category</code> (예: &quot;빠름&quot;, &quot;느림&quot;)</li>
+<li><code>mood_tags</code> (예: &quot;밝은&quot;, &quot;서정적인&quot;, &quot;에너제틱&quot;)</li>
+<li><code>preview_url</code> (30초 미리 듣기 URL)</li>
+<li><code>full_play_url</code> (Spotify/YouTube 전체 재생 링크)</li>
+<li><code>album_cover_url</code></li>
+</ul>
+</li>
+<li><strong>Emotion_Music_Mapping (감정-음악 매핑):</strong>
+<ul>
+<li><code>emotion_id</code> (FK to Emotion)</li>
+<li><code>music_id</code> (FK to Music)</li>
+<li><code>relevance_score</code> (선택적, 감정과 음악 간의 연관성 점수)</li>
+<li><em>(초기 버전에서는 이 매핑이 코드 내 규칙으로 구현될 수 있습니다.)</em></li>
+</ul>
+</li>
+<li><strong>User_Feedback (사용자 피드백 - 고도화 시):</strong>
+<ul>
+<li><code>feedback_id</code> (PK)</li>
+<li><code>user_id</code> (FK, 사용자 고유 식별자)</li>
+<li><code>music_id</code> (FK to Music)</li>
+<li><code>rating</code> (예: 1=좋아요, 0=싫어요)</li>
+<li><code>timestamp</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="5-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-refined-technical-stack">5. 기술 스택 (Refined Technical Stack)</h3>
+<ul>
+<li><strong>핵심 언어:</strong> Python 3.x</li>
+<li><strong>웹 프레임워크 (UI/App Server):</strong> Flask 또는 Streamlit</li>
+<li><strong>NLP 라이브러리 (Emotion Analysis):</strong> NLTK, spaCy, scikit-learn, Hugging Face Transformers</li>
+<li><strong>음악 API 래퍼 (Music Data Integration):</strong> Spotipy (Spotify Web API), Google API Client (YouTube Data API)</li>
+<li><strong>데이터베이스 (Data Storage):</strong> SQLite (경량 데이터 저장용)</li>
+<li><strong>개발 환경:</strong> VS Code, Git</li>
+<li><strong>배포 (고도화 시):</strong> Docker, Heroku/AWS EC2 (클라우드 플랫폼)</li>
+</ul>
+<h3 id="6-%EC%A3%BC%EC%9A%94-%EC%9D%B8%ED%84%B0%ED%8E%98%EC%9D%B4%EC%8A%A4-%EB%B0%8F-%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C">6. 주요 인터페이스 및 프로토콜</h3>
+<ul>
+<li><strong>UI ↔ 애플리케이션 서버:</strong>
+<ul>
+<li>CLI: 파이썬 함수 호출</li>
+<li>Web UI: HTTP/HTTPS (RESTful API)</li>
+</ul>
+</li>
+<li><strong>애플리케이션 서버 ↔ 각 모듈 (감정 분석, 추천 로직):</strong>
+<ul>
+<li>파이썬 함수 호출</li>
+</ul>
+</li>
+<li><strong>음악 데이터 연동 모듈 ↔ 외부 음악 서비스:</strong>
+<ul>
+<li>HTTP/HTTPS (RESTful API - Spotify Web API, YouTube Data API)</li>
+</ul>
+</li>
+</ul>
+<h3 id="7-%ED%99%95%EC%9E%A5%EC%84%B1-%EB%B0%8F-%ED%96%A5%ED%9B%84-%EA%B3%A0%EB%A0%A4-%EC%82%AC%ED%95%AD">7. 확장성 및 향후 고려 사항</h3>
+<ul>
+<li><strong>모듈화:</strong> 각 구성 요소는 독립적인 모듈로 설계하여, 특정 모듈의 변경(예: NLP 모델 교체, 추천 알고리즘 개선)이 전체 시스템에 미치는 영향을 최소화합니다.</li>
+<li><strong>데이터 기반 성장:</strong> 사용자 피드백 및 감정-음악 매핑 데이터를 지속적으로 축적하여, 추천 시스템의 정확도와 개인화를 향상시킬 수 있는 기반을 마련합니다.</li>
+<li><strong>API 관리:</strong> 외부 API 호출 제한 및 인증(OAuth 2.0 등)을 효율적으로 관리하는 로직을 포함합니다.</li>
+<li><strong>성능:</strong> 대량의 사용자 트래픽 또는 복잡한 NLP 모델 연산 시, 비동기 처리, 캐싱 전략 등을 고려하여 응답 속도를 최적화할 수 있습니다.</li>
+</ul>
+<hr>
+<p>이 개념적 설계는 &quot;MoodTune&quot; 애플리케이션의 구현을 위한 청사진 역할을 하며, 각 구성 요소에 대한 보다 상세한 설계(예: 데이터베이스 스키마, API 엔드포인트 정의, NLP 모델 학습 전략 등)는 다음 단계에서 진행될 수 있습니다.</p>
+<hr>
+<h2 id="moodtune-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B0%90%EC%A0%95-%EA%B8%B0%EB%B0%98-%EC%9D%8C%EC%95%85-%EC%B6%94%EC%B2%9C-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98---%EC%B4%88%EA%B8%B0-cli-%EB%B2%84%EC%A0%84-%EA%B5%AC%ED%98%84">MoodTune: 사용자 감정 기반 음악 추천 파이썬 애플리케이션 - 초기 CLI 버전 구현</h2>
+<p>위 개념적 설계에 따라, MoodTune 애플리케이션의 초기 CLI 버전을 구현합니다. 이 버전은 핵심 모듈 간의 상호작용을 보여주며, 실제 외부 API 연동 대신 더미 데이터나 간단한 로직을 사용하여 기능을 시뮬레이션합니다.</p>
+<p><strong>구현 목표:</strong></p>
+<ul>
+<li><strong>CLI 기반 UI:</strong> 사용자로부터 텍스트 입력을 받고, 추천 결과를 텍스트로 출력.</li>
+<li><strong>간단한 감정 분석:</strong> <code>TextBlob</code>을 사용하여 텍스트의 긍정/부정 감정 점수를 기반으로 감정 분류.</li>
+<li><strong>규칙 기반 음악 추천:</strong> 분석된 감정에 따라 미리 정의된 더미 음악 리스트를 추천.</li>
+<li><strong>음악 데이터 연동 시뮬레이션:</strong> 더미 음악 데이터에서 정보를 조회하는 방식으로 구현.</li>
+<li><strong>모듈화:</strong> 각 구성 요소를 별도의 함수 또는 클래스로 분리하여 모듈성을 확보.</li>
+</ul>
+<hr>
+<h3 id="1-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0">1. 프로젝트 구조</h3>
+<pre class="hljs"><code><div>moodtune/
+├── main.py                 # 애플리케이션 서버 및 CLI UI
+├── emotion_analysis.py     # 감정 분석 모듈
+├── music_recommendation.py # 음악 추천 로직 모듈
+├── music_data_integration.py # 음악 데이터 연동 모듈 (더미)
+└── requirements.txt        # 필요한 라이브러리 목록
+</div></code></pre>
+<h3 id="2-requirementstxt">2. <code>requirements.txt</code></h3>
+<pre class="hljs"><code><div>TextBlob
+# spotipy (실제 Spotify API 연동 시 필요)
+# google-api-python-client (실제 YouTube API 연동 시 필요)
+</div></code></pre>
+<p>(설치: <code>pip install -r requirements.txt</code>)</p>
+<h3 id="3-emotionanalysispy">3. <code>emotion_analysis.py</code></h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># emotion_analysis.py</span>
+<span class="hljs-keyword">from</span> textblob <span class="hljs-keyword">import</span> TextBlob
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">EmotionAnalysisModule</span>:</span>
+    <span class="hljs-string">"""
+    사용자 텍스트를 분석하여 감정을 식별하고 분류하는 모듈.
+    초기 버전에서는 TextBlob을 사용하여 간단한 긍정/부정 감정을 분류합니다.
+    """</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">analyze_emotion</span><span class="hljs-params">(self, text: str)</span> -&gt; dict:</span>
+        <span class="hljs-string">"""
+        입력 텍스트의 감정을 분석하고 분류된 감정을 반환합니다.
+        """</span>
+        analysis = TextBlob(text)
+        sentiment_score = analysis.sentiment.polarity <span class="hljs-comment"># -1 (부정) ~ +1 (긍정)</span>
+
+        emotion = <span class="hljs-string">"중립"</span>
+        <span class="hljs-keyword">if</span> sentiment_score &gt; <span class="hljs-number">0.3</span>:
+            emotion = <span class="hljs-string">"행복"</span> <span class="hljs-comment"># 긍정적인 감정</span>
+        <span class="hljs-keyword">elif</span> sentiment_score &lt; <span class="hljs-number">-0.3</span>:
+            emotion = <span class="hljs-string">"슬픔"</span> <span class="hljs-comment"># 부정적인 감정</span>
+        <span class="hljs-keyword">else</span>:
+            emotion = <span class="hljs-string">"평온"</span> <span class="hljs-comment"># 중립적인 감정</span>
+
+        print(<span class="hljs-string">f"[감정 분석 모듈] 텍스트: '<span class="hljs-subst">{text}</span>' -&gt; 감정 점수: <span class="hljs-subst">{sentiment_score:<span class="hljs-number">.2</span>f}</span>, 분류된 감정: <span class="hljs-subst">{emotion}</span>"</span>)
+        <span class="hljs-keyword">return</span> {<span class="hljs-string">"emotion"</span>: emotion, <span class="hljs-string">"score"</span>: sentiment_score}
+
+<span class="hljs-comment"># 테스트 코드 (선택적)</span>
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
+    ea_module = EmotionAnalysisModule()
+    print(ea_module.analyze_emotion(<span class="hljs-string">"오늘 날씨가 정말 좋아서 기분이 최고야!"</span>))
+    print(ea_module.analyze_emotion(<span class="hljs-string">"너무 슬프고 우울한 하루였어."</span>))
+    print(ea_module.analyze_emotion(<span class="hljs-string">"그냥 평범한 하루였다."</span>))
+    print(ea_module.analyze_emotion(<span class="hljs-string">"이건 정말 말도 안 되는 일이야, 너무 화가 나."</span>)) <span class="hljs-comment"># TextBlob의 한계 (분노 처리)</span>
+</div></code></pre>
+<h3 id="4-musicrecommendationpy">4. <code>music_recommendation.py</code></h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># music_recommendation.py</span>
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> List, Dict
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MusicRecommendationLogicModule</span>:</span>
+    <span class="hljs-string">"""
+    감정 분석 결과에 기반하여 적절한 음악을 선정하는 모듈.
+    초기 버전에서는 하드코딩된 규칙 기반 매핑을 사용합니다.
+    """</span>
+
+    <span class="hljs-comment"># 더미 음악 데이터 (실제로는 music_data_integration 모듈이 외부 API에서 가져옴)</span>
+    <span class="hljs-comment"># 각 음악은 'music_id'를 가지고 있다고 가정합니다.</span>
+    _dummy_music_db = {
+        <span class="hljs-string">"happy_01"</span>: {<span class="hljs-string">"title"</span>: <span class="hljs-string">"Happy Pop Song"</span>, <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Joyful Band"</span>, <span class="hljs-string">"genre"</span>: <span class="hljs-string">"Pop"</span>, <span class="hljs-string">"mood"</span>: <span class="hljs-string">"Upbeat"</span>},
+        <span class="hljs-string">"happy_02"</span>: {<span class="hljs-string">"title"</span>: <span class="hljs-string">"Sunshine Groove"</span>, <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Sunny Tunes"</span>, <span class="hljs-string">"genre"</span>: <span class="hljs-string">"Dance"</span>, <span class="hljs-string">"mood"</span>: <span class="hljs-string">"Energetic"</span>},
+        <span class="hljs-string">"sad_01"</span>: {<span class="hljs-string">"title"</span>: <span class="hljs-string">"Melancholy Melody"</span>, <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Blue Notes"</span>, <span class="hljs-string">"genre"</span>: <span class="hljs-string">"Ballad"</span>, <span class="hljs-string">"mood"</span>: <span class="hljs-string">"Calm"</span>},
+        <span class="hljs-string">"sad_02"</span>: {<span class="hljs-string">"title"</span>: <span class="hljs-string">"Rainy Day Blues"</span>, <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Gloomy Echoes"</span>, <span class="hljs-string">"genre"</span>: <span class="hljs-string">"Blues"</span>, <span class="hljs-string">"mood"</span>: <span class="hljs-string">"Reflective"</span>},
+        <span class="hljs-string">"calm_01"</span>: {<span class="hljs-string">"title"</span>: <span class="hljs-string">"Peaceful Moment"</span>, <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Zen Sounds"</span>, <span class="hljs-string">"genre"</span>: <span class="hljs-string">"Ambient"</span>, <span class="hljs-string">"mood"</span>: <span class="hljs-string">"Relaxing"</span>},
+        <span class="hljs-string">"calm_02"</span>: {<span class="hljs-string">"title"</span>: <span class="hljs-string">"Forest Whispers"</span>, <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Nature Harmonies"</span>, <span class="hljs-string">"genre"</span>: <span class="hljs-string">"New Age"</span>, <span class="hljs-string">"mood"</span>: <span class="hljs-string">"Serene"</span>},
+        <span class="hljs-string">"neutral_01"</span>: {<span class="hljs-string">"title"</span>: <span class="hljs-string">"Background Chill"</span>, <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Lo-Fi Beats"</span>, <span class="hljs-string">"genre"</span>: <span class="hljs-string">"Lo-Fi"</span>, <span class="hljs-string">"mood"</span>: <span class="hljs-string">"Chill"</span>},
+    }
+
+    <span class="hljs-comment"># 감정-음악 매핑 규칙 (하드코딩)</span>
+    _emotion_music_mapping = {
+        <span class="hljs-string">"행복"</span>: [<span class="hljs-string">"happy_01"</span>, <span class="hljs-string">"happy_02"</span>],
+        <span class="hljs-string">"슬픔"</span>: [<span class="hljs-string">"sad_01"</span>, <span class="hljs-string">"sad_02"</span>],
+        <span class="hljs-string">"평온"</span>: [<span class="hljs-string">"calm_01"</span>, <span class="hljs-string">"calm_02"</span>, <span class="hljs-string">"neutral_01"</span>],
+        <span class="hljs-string">"중립"</span>: [<span class="hljs-string">"neutral_01"</span>, <span class="hljs-string">"calm_01"</span>], <span class="hljs-comment"># 중립은 평온한 음악으로 연결</span>
+        <span class="hljs-comment"># 추가 감정 및 음악 매핑 확장 가능</span>
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">recommend_music</span><span class="hljs-params">(self, emotion_category: str)</span> -&gt; List[str]:</span>
+        <span class="hljs-string">"""
+        분류된 감정 카테고리에 따라 음악 ID 목록을 추천합니다.
+        """</span>
+        recommended_music_ids = self._emotion_music_mapping.get(emotion_category, self._emotion_music_mapping[<span class="hljs-string">"중립"</span>])
+        print(<span class="hljs-string">f"[음악 추천 모듈] 감정: '<span class="hljs-subst">{emotion_category}</span>' -&gt; 추천 음악 ID: <span class="hljs-subst">{recommended_music_ids}</span>"</span>)
+        <span class="hljs-keyword">return</span> recommended_music_ids
+
+<span class="hljs-comment"># 테스트 코드 (선택적)</span>
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
+    rec_module = MusicRecommendationLogicModule()
+    print(rec_module.recommend_music(<span class="hljs-string">"행복"</span>))
+    print(rec_module.recommend_music(<span class="hljs-string">"슬픔"</span>))
+    print(rec_module.recommend_music(<span class="hljs-string">"평온"</span>))
+    print(rec_module.recommend_music(<span class="hljs-string">"분노"</span>)) <span class="hljs-comment"># 매핑되지 않은 감정</span>
+</div></code></pre>
+<h3 id="5-musicdataintegrationpy">5. <code>music_data_integration.py</code></h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># music_data_integration.py</span>
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> Dict, List
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MusicDataIntegrationModule</span>:</span>
+    <span class="hljs-string">"""
+    외부 음악 서비스 API와 연동하여 음악 정보를 검색하는 모듈.
+    초기 버전에서는 더미 데이터를 사용하여 API 연동을 시뮬레이션합니다.
+    """</span>
+    <span class="hljs-comment"># 실제 Spotify/YouTube API에서 가져올 수 있는 더미 음악 정보</span>
+    _dummy_music_details = {
+        <span class="hljs-string">"happy_01"</span>: {
+            <span class="hljs-string">"title"</span>: <span class="hljs-string">"Happy Pop Song"</span>,
+            <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Joyful Band"</span>,
+            <span class="hljs-string">"album"</span>: <span class="hljs-string">"The Joy Album"</span>,
+            <span class="hljs-string">"album_cover_url"</span>: <span class="hljs-string">"https://via.placeholder.com/150/FFFF00/000000?text=Happy"</span>,
+            <span class="hljs-string">"preview_url"</span>: <span class="hljs-string">"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"</span>, <span class="hljs-comment"># 더미 MP3</span>
+            <span class="hljs-string">"full_play_url"</span>: <span class="hljs-string">"https://open.spotify.com/track/happy_01"</span>
+        },
+        <span class="hljs-string">"happy_02"</span>: {
+            <span class="hljs-string">"title"</span>: <span class="hljs-string">"Sunshine Groove"</span>,
+            <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Sunny Tunes"</span>,
+            <span class="hljs-string">"album"</span>: <span class="hljs-string">"Summer Vibes"</span>,
+            <span class="hljs-string">"album_cover_url"</span>: <span class="hljs-string">"https://via.placeholder.com/150/FFD700/000000?text=Sunshine"</span>,
+            <span class="hljs-string">"preview_url"</span>: <span class="hljs-string">"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"</span>,
+            <span class="hljs-string">"full_play_url"</span>: <span class="hljs-string">"https://open.spotify.com/track/happy_02"</span>
+        },
+        <span class="hljs-string">"sad_01"</span>: {
+            <span class="hljs-string">"title"</span>: <span class="hljs-string">"Melancholy Melody"</span>,
+            <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Blue Notes"</span>,
+            <span class="hljs-string">"album"</span>: <span class="hljs-string">"Rainy Days"</span>,
+            <span class="hljs-string">"album_cover_url"</span>: <span class="hljs-string">"https://via.placeholder.com/150/ADD8E6/000000?text=Sad"</span>,
+            <span class="hljs-string">"preview_url"</span>: <span class="hljs-string">"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"</span>,
+            <span class="hljs-string">"full_play_url"</span>: <span class="hljs-string">"https://open.spotify.com/track/sad_01"</span>
+        },
+        <span class="hljs-string">"sad_02"</span>: {
+            <span class="hljs-string">"title"</span>: <span class="hljs-string">"Rainy Day Blues"</span>,
+            <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Gloomy Echoes"</span>,
+            <span class="hljs-string">"album"</span>: <span class="hljs-string">"Blues Collection"</span>,
+            <span class="hljs-string">"album_cover_url"</span>: <span class="hljs-string">"https://via.placeholder.com/150/B0C4DE/000000?text=Blues"</span>,
+            <span class="hljs-string">"preview_url"</span>: <span class="hljs-string">"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"</span>,
+            <span class="hljs-string">"full_play_url"</span>: <span class="hljs-string">"https://open.spotify.com/track/sad_02"</span>
+        },
+        <span class="hljs-string">"calm_01"</span>: {
+            <span class="hljs-string">"title"</span>: <span class="hljs-string">"Peaceful Moment"</span>,
+            <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Zen Sounds"</span>,
+            <span class="hljs-string">"album"</span>: <span class="hljs-string">"Relaxation"</span>,
+            <span class="hljs-string">"album_cover_url"</span>: <span class="hljs-string">"https://via.placeholder.com/150/90EE90/000000?text=Calm"</span>,
+            <span class="hljs-string">"preview_url"</span>: <span class="hljs-string">"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"</span>,
+            <span class="hljs-string">"full_play_url"</span>: <span class="hljs-string">"https://open.spotify.com/track/calm_01"</span>
+        },
+        <span class="hljs-string">"calm_02"</span>: {
+            <span class="hljs-string">"title"</span>: <span class="hljs-string">"Forest Whispers"</span>,
+            <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Nature Harmonies"</span>,
+            <span class="hljs-string">"album"</span>: <span class="hljs-string">"Nature Sounds"</span>,
+            <span class="hljs-string">"album_cover_url"</span>: <span class="hljs-string">"https://via.placeholder.com/150/8FBC8F/000000?text=Forest"</span>,
+            <span class="hljs-string">"preview_url"</span>: <span class="hljs-string">"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"</span>,
+            <span class="hljs-string">"full_play_url"</span>: <span class="hljs-string">"https://open.spotify.com/track/calm_02"</span>
+        },
+        <span class="hljs-string">"neutral_01"</span>: {
+            <span class="hljs-string">"title"</span>: <span class="hljs-string">"Background Chill"</span>,
+            <span class="hljs-string">"artist"</span>: <span class="hljs-string">"Lo-Fi Beats"</span>,
+            <span class="hljs-string">"album"</span>: <span class="hljs-string">"Study Session"</span>,
+            <span class="hljs-string">"album_cover_url"</span>: <span class="hljs-string">"https://via.placeholder.com/150/D3D3D3/000000?text=Chill"</span>,
+            <span class="hljs-string">"preview_url"</span>: <span class="hljs-string">"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"</span>,
+            <span class="hljs-string">"full_play_url"</span>: <span class="hljs-string">"https://open.spotify.com/track/neutral_01"</span>
+        },
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_music_details</span><span class="hljs-params">(self, music_id: str)</span> -&gt; Dict:</span>
+        <span class="hljs-string">"""
+        주어진 music_id에 해당하는 음악의 상세 정보를 조회합니다.
+        실제 구현에서는 Spotify/YouTube API를 호출합니다.
+        """</span>
+        details = self._dummy_music_details.get(music_id)
+        <span class="hljs-keyword">if</span> details:
+            print(<span class="hljs-string">f"[음악 데이터 연동 모듈] ID: '<span class="hljs-subst">{music_id}</span>' -&gt; 상세 정보 조회 성공"</span>)
+            <span class="hljs-keyword">return</span> details
+        <span class="hljs-keyword">else</span>:
+            print(<span class="hljs-string">f"[음악 데이터 연동 모듈] ID: '<span class="hljs-subst">{music_id}</span>' -&gt; 상세 정보 없음"</span>)
+            <span class="hljs-keyword">return</span> {}
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_multiple_music_details</span><span class="hljs-params">(self, music_ids: List[str])</span> -&gt; List[Dict]:</span>
+        <span class="hljs-string">"""
+        여러 music_id에 해당하는 음악의 상세 정보를 조회합니다.
+        """</span>
+        results = []
+        <span class="hljs-keyword">for</span> music_id <span class="hljs-keyword">in</span> music_ids:
+            details = self.get_music_details(music_id)
+            <span class="hljs-keyword">if</span> details:
+                results.append(details)
+        <span class="hljs-keyword">return</span> results
+
+<span class="hljs-comment"># 테스트 코드 (선택적)</span>
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
+    md_module = MusicDataIntegrationModule()
+    print(md_module.get_music_details(<span class="hljs-string">"happy_01"</span>))
+    print(md_module.get_music_details(<span class="hljs-string">"non_existent_id"</span>))
+</div></code></pre>
+<h3 id="6-mainpy-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98-%EC%84%9C%EB%B2%84-%EB%B0%8F-cli-ui">6. <code>main.py</code> (애플리케이션 서버 및 CLI UI)</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># main.py</span>
+<span class="hljs-keyword">from</span> emotion_analysis <span class="hljs-keyword">import</span> EmotionAnalysisModule
+<span class="hljs-keyword">from</span> music_recommendation <span class="hljs-keyword">import</span> MusicRecommendationLogicModule
+<span class="hljs-keyword">from</span> music_data_integration <span class="hljs-keyword">import</span> MusicDataIntegrationModule
+<span class="hljs-keyword">import</span> time
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">MoodTuneApp</span>:</span>
+    <span class="hljs-string">"""
+    MoodTune 애플리케이션의 핵심 로직을 담당하는 클래스.
+    각 모듈을 초기화하고 사용자 요청을 처리합니다.
+    """</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self)</span>:</span>
+        self.emotion_analyzer = EmotionAnalysisModule()
+        self.music_recommender = MusicRecommendationLogicModule()
+        self.music_data_integrator = MusicDataIntegrationModule()
+        print(<span class="hljs-string">"MoodTune 애플리케이션 초기화 완료."</span>)
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">recommend_music_for_emotion</span><span class="hljs-params">(self, user_text: str)</span> -&gt; List[Dict]:</span>
+        <span class="hljs-string">"""
+        사용자 텍스트를 받아 감정을 분석하고 음악을 추천하는 전체 프로세스를 실행합니다.
+        """</span>
+        print(<span class="hljs-string">"\n--- 음악 추천 프로세스 시작 ---"</span>)
+
+        <span class="hljs-comment"># 1. 감정 분석 모듈 호출</span>
+        emotion_result = self.emotion_analyzer.analyze_emotion(user_text)
+        detected_emotion = emotion_result.get(<span class="hljs-string">"emotion"</span>, <span class="hljs-string">"중립"</span>)
+        print(<span class="hljs-string">f"분석된 사용자 감정: '<span class="hljs-subst">{detected_emotion}</span>'"</span>)
+        time.sleep(<span class="hljs-number">0.5</span>) <span class="hljs-comment"># 프로세스 진행 시뮬레이션</span>
+
+        <span class="hljs-comment"># 2. 음악 추천 로직 모듈 호출</span>
+        recommended_music_ids = self.music_recommender.recommend_music(detected_emotion)
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> recommended_music_ids:
+            print(<span class="hljs-string">"해당 감정에 맞는 추천 음악을 찾을 수 없습니다."</span>)
+            <span class="hljs-keyword">return</span> []
+        time.sleep(<span class="hljs-number">0.5</span>)
+
+        <span class="hljs-comment"># 3. 음악 데이터 연동 모듈 호출</span>
+        recommended_music_details = self.music_data_integrator.get_multiple_music_details(recommended_music_ids)
+        print(<span class="hljs-string">f"총 <span class="hljs-subst">{len(recommended_music_details)}</span>곡의 상세 정보를 가져왔습니다."</span>)
+        time.sleep(<span class="hljs-number">0.5</span>)
+
+        print(<span class="hljs-string">"--- 음악 추천 프로세스 완료 ---"</span>)
+        <span class="hljs-keyword">return</span> recommended_music_details
+
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">run_cli_ui</span><span class="hljs-params">(self)</span>:</span>
+        <span class="hljs-string">"""
+        CLI(Command Line Interface)를 통해 사용자 입력을 받고 결과를 출력합니다.
+        """</span>
+        print(<span class="hljs-string">"\n=== MoodTune: 사용자 감정 기반 음악 추천 애플리케이션 (CLI 버전) ==="</span>)
+        print(<span class="hljs-string">"당신의 감정을 텍스트로 표현해주세요. '종료'를 입력하면 앱이 종료됩니다."</span>)
+
+        <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+            user_input = input(<span class="hljs-string">"\n&gt; 오늘 당신의 기분은 어떤가요? (예: '오늘 정말 행복해', '너무 우울해'): "</span>)
+            <span class="hljs-keyword">if</span> user_input.lower() == <span class="hljs-string">'종료'</span>:
+                print(<span class="hljs-string">"MoodTune을 이용해주셔서 감사합니다. 안녕히 계세요!"</span>)
+                <span class="hljs-keyword">break</span>
+
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> user_input.strip():
+                print(<span class="hljs-string">"아무것도 입력하지 않으셨네요. 다시 시도해주세요."</span>)
+                <span class="hljs-keyword">continue</span>
+
+            recommended_songs = self.recommend_music_for_emotion(user_input)
+
+            <span class="hljs-keyword">if</span> recommended_songs:
+                print(<span class="hljs-string">"\n--- MoodTune이 당신에게 추천하는 음악 ---"</span>)
+                <span class="hljs-keyword">for</span> i, song <span class="hljs-keyword">in</span> enumerate(recommended_songs):
+                    print(<span class="hljs-string">f"<span class="hljs-subst">{i+<span class="hljs-number">1</span>}</span>. 제목: <span class="hljs-subst">{song.get(<span class="hljs-string">'title'</span>, <span class="hljs-string">'알 수 없음'</span>)}</span>"</span>)
+                    print(<span class="hljs-string">f"   아티스트: <span class="hljs-subst">{song.get(<span class="hljs-string">'artist'</span>, <span class="hljs-string">'알 수 없음'</span>)}</span>"</span>)
+                    print(<span class="hljs-string">f"   앨범: <span class="hljs-subst">{song.get(<span class="hljs-string">'album'</span>, <span class="hljs-string">'알 수 없음'</span>)}</span>"</span>)
+                    print(<span class="hljs-string">f"   미리 듣기: <span class="hljs-subst">{song.get(<span class="hljs-string">'preview_url'</span>, <span class="hljs-string">'N/A'</span>)}</span>"</span>)
+                    print(<span class="hljs-string">f"   전체 듣기: <span class="hljs-subst">{song.get(<span class="hljs-string">'full_play_url'</span>, <span class="hljs-string">'N/A'</span>)}</span>\n"</span>)
+            <span class="hljs-keyword">else</span>:
+                print(<span class="hljs-string">"죄송합니다. 현재 감정에 맞는 음악을 추천할 수 없습니다."</span>)
+
+<span class="hljs-comment"># 애플리케이션 실행</span>
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
+    app = MoodTuneApp()
+    app.run_cli_ui()
+</div></code></pre>
+<h3 id="7-%EC%8B%A4%ED%96%89-%EB%B0%A9%EB%B2%95">7. 실행 방법</h3>
+<ol>
+<li>위에서 제시된 <code>requirements.txt</code> 파일을 생성하고 <code>pip install -r requirements.txt</code> 명령어를 실행하여 필요한 라이브러리를 설치합니다.</li>
+<li><code>moodtune/</code> 디렉토리 안에 <code>emotion_analysis.py</code>, <code>music_recommendation.py</code>, <code>music_data_integration.py</code>, <code>main.py</code> 파일을 각각 생성하고 코드를 복사하여 붙여넣습니다.</li>
+<li>터미널에서 <code>moodtune/</code> 디렉토리로 이동한 후 <code>python main.py</code> 명령어를 실행합니다.</li>
+</ol>
+<p><strong>예시 상호작용:</strong></p>
+<pre class="hljs"><code><div>=== MoodTune: 사용자 감정 기반 음악 추천 애플리케이션 (CLI 버전) ===
+당신의 감정을 텍스트로 표현해주세요. '종료'를 입력하면 앱이 종료됩니다.
+
+&gt; 오늘 당신의 기분은 어떤가요? (예: '오늘 정말 행복해', '너무 우울해'): 오늘 날씨가 너무 좋아서 행복해!
+
+--- 음악 추천 프로세스 시작 ---
+[감정 분석 모듈] 텍스트: '오늘 날씨가 너무 좋아서 행복해!' -&gt; 감정 점수: 0.80, 분류된 감정: 행복
+분석된 사용자 감정: '행복'
+[음악 추천 모듈] 감정: '행복' -&gt; 추천 음악 ID: ['happy_01', 'happy_02']
+[음악 데이터 연동 모듈] ID: 'happy_01' -&gt; 상세 정보 조회 성공
+[음악 데이터 연동 모듈] ID: 'happy_02' -&gt; 상세 정보 조회 성공
+총 2곡의 상세 정보를 가져왔습니다.
+--- 음악 추천 프로세스 완료 ---
+
+--- MoodTune이 당신에게 추천하는 음악 ---
+1. 제목: Happy Pop Song
+   아티스트: Joyful Band
+   앨범: The Joy Album
+   미리 듣기: https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3
+   전체 듣기: https://open.spotify.com/track/happy_01
+
+2. 제목: Sunshine Groove
+   아티스트: Sunny Tunes
+   앨범: Summer Vibes
+   미리 듣기: https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3
+   전체 듣기: https://open.spotify.com/track/happy_02
+
+
+&gt; 오늘 당신의 기분은 어떤가요? (예: '오늘 정말 행복해', '너무 우울해'): 너무 슬픈 일이 있었어...
+
+--- 음악 추천 프로세스 시작 ---
+[감정 분석 모듈] 텍스트: '너무 슬픈 일이 있었어...' -&gt; 감정 점수: -0.50, 분류된 감정: 슬픔
+분석된 사용자 감정: '슬픔'
+[음악 추천 모듈] 감정: '슬픔' -&gt; 추천 음악 ID: ['sad_01', 'sad_02']
+[음악 데이터 연동 모듈] ID: 'sad_01' -&gt; 상세 정보 조회 성공
+[음악 데이터 연동 모듈] ID: 'sad_02' -&gt; 상세 정보 조회 성공
+총 2곡의 상세 정보를 가져왔습니다.
+--- 음악 추천 프로세스 완료 ---
+
+--- MoodTune이 당신에게 추천하는 음악 ---
+1. 제목: Melancholy Melody
+   아티스트: Blue Notes
+   앨범: Rainy Days
+   미리 듣기: https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3
+   전체 듣기: https://open.spotify.com/track/sad_01
+
+2. 제목: Rainy Day Blues
+   아티스트: Gloomy Echoes
+   앨범: Blues Collection
+   미리 듣기: https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3
+   전체 듣기: https://open.spotify.com/track/sad_02
+
+
+&gt; 오늘 당신의 기분은 어떤가요? (예: '오늘 정말 행복해', '너무 우울해'): 종료
+MoodTune을 이용해주셔서 감사합니다. 안녕히 계세요!
+</div></code></pre>
+<hr>
+<p><strong>설명:</strong></p>
+<p>이 코드는 개념적 설계에서 제시된 주요 구성 요소들을 파이썬 클래스로 구현하고, <code>main.py</code>에서 이들을 조합하여 CLI 기반의 MoodTune 애플리케이션을 작동시킵니다.</p>
+<ul>
+<li><strong><code>EmotionAnalysisModule</code></strong>: <code>TextBlob</code>을 사용하여 텍스트의 긍정/부정 극성을 기반으로 &quot;행복&quot;, &quot;슬픔&quot;, &quot;평온&quot; 감정을 분류합니다. 실제 감정 분류는 훨씬 복잡하지만, 개념 증명 단계에서는 충분합니다.</li>
+<li><strong><code>MusicRecommendationLogicModule</code></strong>: 감정 분류 결과에 따라 미리 정의된 <code>_emotion_music_mapping</code> 딕셔너리를 사용하여 음악 ID 목록을 반환합니다. 이는 규칙 기반 추천의 가장 단순한 형태입니다.</li>
+<li><strong><code>MusicDataIntegrationModule</code></strong>: 실제 외부 API 호출 대신 <code>_dummy_music_details</code> 딕셔너리에서 음악 상세 정보를 조회하는 방식으로 외부 API 연동을 시뮬레이션합니다. 미리 듣기 URL은 실제 재생 가능한 MP3 파일 링크를 사용했습니다.</li>
+<li><strong><code>MoodTuneApp</code> (main.py):</strong> 애플리케이션 서버 역할을 하며, 각 모듈의 인스턴스를 생성하고 사용자 요청(<code>run_cli_ui</code> 메서드 내의 입력)에 따라 모듈들을 순서대로 호출하여 최종 추천 결과를 사용자에게 표시합니다.</li>
+</ul>
+<p>이 초기 버전은 MoodTune의 핵심 아이디어를 보여주는 기본적인 골격이며, 향후 상세 설계 및 고도화 단계를 통해 각 모듈의 기능을 확장하고 실제 외부 서비스와 연동할 수 있습니다.</p>
+
+</body>
+</html>

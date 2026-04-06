@@ -1,0 +1,16 @@
+role: feedback_planner
+node: feedback
+model: ollama
+prompt: |
+  제안: {proposal}
+  
+  아래 YAML 형식으로만 출력해. 다른 텍스트는 포함하지 마.
+    purpose: "사용목적"
+    features:
+      - "핵심기능1"
+      - "핵심기능2"
+      - "핵심기능3"
+    tech_stack:
+      - "구현 시 사용할 기술스택"
+    constraints:
+      - "예상 제약사항"
