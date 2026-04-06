@@ -59,3 +59,5 @@ def setup_node(yaml_filename: str, **kwargs) -> BaseNode:
     else:
         raise ValueError(f"Invalid node type: {node}. Must be 'base', 'save', or 'decision'.")
     
+def setup_cancelled_node():
+    

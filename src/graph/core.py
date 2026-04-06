@@ -11,6 +11,7 @@ node_4 = setup_node('04_dev_2.yaml')
 node_5 = setup_node('05_cto_review.yaml')
 node_6 = setup_node('06_save.yaml')
 node_b1 = setup_node('b01_feedback.yaml')
+node_cancelled = 
 
 # Forward Nodes
 workgraph = StateGraph(WorkState)
@@ -24,6 +25,9 @@ workgraph.add_node("save", node_6)
 
 # Backward Nodes
 workgraph.add_node("feedback.planner", node_b1)
+
+# Rejected-situation Nodes
+workgraph.add_node("cancelled", node_cancelled)
 
 # Graph routing
 def route_after_analysis(state: WorkState):

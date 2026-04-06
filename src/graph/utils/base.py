@@ -7,6 +7,7 @@ class WorkState(TypedDict):
     analyzer: str
     analyzer_decision: str
     dev_1: str
+    dev_1_5: str
     dev_2: str
     cto_review: str
     cto_review_decision: str

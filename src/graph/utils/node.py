@@ -15,8 +15,8 @@ os.environ["GOOGLE_API_KEY"] = os.getenv('GEMINI_API_KEY')
 model_gemini_2_5_flash = ChatGoogleGenerativeAI(model="gemini-2.5-flash")
 model_gemini_1_5_pro = ChatGoogleGenerativeAI(model="gemini-1.5-pro")
 model_claude = ChatAnthropic(model="claude-sonnet-4-6")
-model_ollama = ChatOllama(model="qwen2.5-coder:7b-instruct-q4_K_M")
-# model_ollama = ChatOllama(model="fervent_mcclintock/Qwen2.5-Coder-0.5B-Instruct:Q4_K_M")
+# model_ollama = ChatOllama(model="qwen2.5-coder:7b-instruct-q4_K_M")
+model_ollama = ChatOllama(model="fervent_mcclintock/Qwen2.5-Coder-0.5B-Instruct:Q4_K_M")
 
 
 class NormalNode(BaseNode):
@@ -157,3 +157,17 @@ class FeedbackNode:
             setattr(self, key, value)
 
         super().__init__(**kwargs)
+
+
+class RejectedNode:
+    """
+    거절 시 종료되는 노드.
+    호출 시 프로젝트가 종료되었음을 알리는 로그 및 결과물이 없는 현재 프로젝트 폴더를 삭제함.
+    """
+    def __init__(self):
+        pass
+
+    def __call__(self, state: WorkState):
+        logging.info("This project has been cancelled. Exiting...")
+        
+        return state
