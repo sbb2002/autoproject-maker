@@ -1,6 +1,6 @@
 import yaml
 from pathlib import Path
-from graph.utils.node import NormalNode, DecisionNode, SaveNode
+from graph.utils.node import NormalNode, DecisionNode, SaveNode, CancelNode
 from graph.utils.base import BaseNode
 
 # Load yaml file as the node's role
@@ -23,6 +23,7 @@ def setup_node(yaml_filename: str, **kwargs) -> BaseNode:
     """
     config = load_role_config(yaml_filename)
 
+    sequence = config.get('sequence', None)
     role = config.get('role', None)
     model = config.get('model', '')
     prompt_template = config.get('prompt', None)
@@ -33,11 +34,6 @@ def setup_node(yaml_filename: str, **kwargs) -> BaseNode:
             model=model,
             prompt_template=prompt_template,
             node_name=role
-        )
-    
-    elif node == "save":
-        return SaveNode(
-            exported_path="output_code.md"
         )
     
     elif node == "decision":
@@ -59,5 +55,12 @@ def setup_node(yaml_filename: str, **kwargs) -> BaseNode:
     else:
         raise ValueError(f"Invalid node type: {node}. Must be 'base', 'save', or 'decision'.")
     
-def setup_cancelled_node():
-    
+def setup_simple_node(node: str):
+    if node == "save":
+        return SaveNode(
+            exported_dirname="output_code.md"
+        )
+    elif node == "cancelled":
+        return CancelNode(
+            cancelled_dirname="cancelled_project"
+        )

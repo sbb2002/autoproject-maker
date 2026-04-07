@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from typing import TypedDict
 from abc import *
 
@@ -18,3 +19,8 @@ class BaseNode(metaclass=ABCMeta):
     @abstractmethod
     def __call__(self, state: WorkState): pass
 
+@dataclass
+class NodeContainer:
+    node: BaseNode
+    node_name: str
+    node_seq: int | str

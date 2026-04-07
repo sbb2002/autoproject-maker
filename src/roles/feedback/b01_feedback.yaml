@@ -1,5 +1,7 @@
-role: feedback_planner
+role: feedback
 node: feedback
+from: analyzer
+to: planner
 model: ollama
 prompt: |
   제안: {proposal}

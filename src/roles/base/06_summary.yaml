@@ -1,8 +1,9 @@
-role: cto_review
+sequence: 6
+role: summary
 node: decision
 model: ollama
 prompt: |
-  [CTO 최종 검토]
+  [최종 검토]
   
   개념설계: {dev_1}
   코드: {dev_2}

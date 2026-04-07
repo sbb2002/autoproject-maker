@@ -4,8 +4,8 @@ from pathlib import Path
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_anthropic import ChatAnthropic
 from langchain_ollama import ChatOllama
-from .base import WorkState
-from .base import BaseNode
+
+from .base import WorkState, BaseNode
 
 import os
 from dotenv import load_dotenv
@@ -126,23 +126,22 @@ class SaveNode(BaseNode):
     Args:
         exported_path: 현재 결과물을 저장할 경로
     """
-    def __init__(self, exported_path: str="output_project.md"):
-        current_dir = Path(__file__).parents[3]
-        time_prj_launched = datetime.now().strftime("%Y%m%d_%H%M%S")
-        exported_dir = current_dir / 'created_projects' / time_prj_launched
-        exported_dir.mkdir(parents=True, exist_ok=True)
+    def __init__(self, exported_dirname: str):
+        ROOT_DIR = Path(__file__).parents[3]
+        CREATED_PROJECT_DIR = ROOT_DIR / "created_projects"
+        OUTPUT_DIR = CREATED_PROJECT_DIR / exported_dirname
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-        self.exported_path = exported_dir / exported_path
+        self.exported_path = OUTPUT_DIR / "output.md"
 
     def __call__(self, state: WorkState):
         # 현재 결과물 저장
-        # logging.info(f"SaveNode is saving results to {self.exported_path}...")
+        logging.info(f"Saved to {self.exported_path}.")
+
         with open(self.exported_path, 'w', encoding='utf-8') as f:
-            # f.write(state['dev_2'])
             for key, value in state.items():
                 f.write(f"# {key}\n{value}\n\n")
 
-        logging.info(f"Saved to {self.exported_path}.")
         return state
     
 
@@ -159,15 +158,24 @@ class FeedbackNode:
         super().__init__(**kwargs)
 
 
-class RejectedNode:
+class CancelNode:
     """
     거절 시 종료되는 노드.
     호출 시 프로젝트가 종료되었음을 알리는 로그 및 결과물이 없는 현재 프로젝트 폴더를 삭제함.
     """
-    def __init__(self):
-        pass
+    def __init__(self, cancelled_dirname):
+        ROOT_DIR = Path(__file__).parents[3]
+        CREATED_PROJECT_DIR = ROOT_DIR / "created_projects"
+        OUTPUT_DIR = CREATED_PROJECT_DIR / cancelled_dirname
+
+        self.cancelled_dir = OUTPUT_DIR
+        self.exported_path = OUTPUT_DIR / "output.md"
 
     def __call__(self, state: WorkState):
         logging.info("This project has been cancelled. Exiting...")
-        
+
+        # 결과물이 없을 경우 프로젝트 삭제
+        if not self.exported_path.exists():
+            self.cancelled_dir.rmdir()
+
         return state

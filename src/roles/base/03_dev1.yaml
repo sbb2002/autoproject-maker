@@ -1,3 +1,4 @@
+sequence: 3
 role: dev_1
 node: base
 model: ollama
