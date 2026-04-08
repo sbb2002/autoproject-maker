@@ -1,10 +1,9 @@
 sequence: 5
-role: dev_2
-node: base
+role: dev3
 model: ollama
 prompt: |
   설계안: {dev_1}
-  관련 메서드 : {dev_1_5}
+  관련 메서드 : {dev_2}
   
   위 설계를 바탕으로 실제 작동하는 코드를 작성해줘.
   

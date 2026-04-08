@@ -1,6 +1,5 @@
 sequence: 4
-role: dev_1_5
-node: base
+role: dev2
 model: ollama
 prompt: |
   설계안: {dev_1}

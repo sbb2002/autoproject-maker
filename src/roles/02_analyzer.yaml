@@ -1,6 +1,5 @@
 sequence: 2
 role: analyzer
-node: decision
 model: ollama
 prompt: |
   기획안: {planner}

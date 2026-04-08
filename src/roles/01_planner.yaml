@@ -1,6 +1,5 @@
 sequence: 1
 role: planner
-node: base
 model: ollama
 prompt: |
   제안: {proposal}

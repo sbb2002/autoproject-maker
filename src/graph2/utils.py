@@ -1,5 +1,4 @@
 import yaml
-import logging
 from pathlib import Path
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_anthropic import ChatAnthropic
@@ -19,7 +18,15 @@ def get_apikeys():
 
 # YAML 파일을 불러오는 메서드
 def load_role_config(filename: str) -> dict:
-    """yaml파일로부터 agent의 역할을 불러오는 메서드."""
+    """
+    yaml파일로부터 agent의 역할을 불러오는 메서드.
+    
+    Args:
+        filename: yaml 파일명. prompts 폴더 내에 위치한 파일이어야 함.
+        
+    Returns:
+        config: yaml 파일의 내용을 dict 형태로 반환.
+    """
     current_path = Path(__file__)
     role_path = current_path.parents[2] / 'prompts' / filename
     with open(role_path, 'r', encoding='utf-8') as f:

@@ -1,6 +1,5 @@
 sequence: 6
 role: summary
-node: decision
 model: ollama
 prompt: |
   [최종 검토]

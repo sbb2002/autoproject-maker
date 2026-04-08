@@ -1,0 +1,33 @@
+role: str - 해당 노드의 역할군.
+node: str - 노드명. 아래와 같은 노드 사용가능. |
+  - QueryToLLMNode(QTLN) : LLM에게 질문을 던지는 역할.
+  - DecisionNode(DN) : 의사결정을 하는 역할.
+  - FeedbackNode(FN) : 피드백을 남기는 역할.
+  - ExportNode(EN) : 결과물을 저장하는 역할.
+  - CancelNode(CN) : 프로젝트를 취소하는 역할.
+model: str - 사용할 LLM 모델명. 상세 모델명은 아래 주소를 참고. |
+  - Gemini : https://ai.google.dev/gemini-api/docs/models
+  - Claude : https://platform.claude.com/docs/en/about-claude/models/overview
+  - Ollama(local) : Ollama 서버 관리자에게 문의하거나 아래 명령어로 사용가능한 모델명 확인. 
+    ```cmd
+    # Ollama 서버에 등록된 모델 리스트 확인
+    ollama list
+    # Ollama 서버에 모델 등록하기
+    ollama pull <모델명>
+    # 모델 리스트 검색
+    https://ollama.com/search
+    ```
+prompt: str - QTLN일 때 프롬프트를 입력하는 곳. |
+  예시)
+  제안: {proposal} <- 다른 노드의 이름 또는 WSE에 명시된 키값. 이를 {}에 넣으면 해당 값 참조 가능.
+  
+  아래 YAML 형식으로만 출력해. 다른 텍스트는 포함하지 마.
+    purpose: "사용목적"
+    features:
+      - "핵심기능1"
+      - "핵심기능2"
+      - "핵심기능3"
+    tech_stack:
+      - "구현 시 사용할 기술스택"
+    constraints:
+      - "예상 제약사항"
