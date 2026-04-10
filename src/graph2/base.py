@@ -1,23 +1,28 @@
+from pydantic import BaseModel
 from dataclasses import dataclass
 from typing import TypedDict
 from abc import *
 
-class WorkState(TypedDict):
+class WorkState(BaseModel):
+    
+    # 현재 상태
+    current_step: str
+
+    # Input
     proposal: str
+
+    # Output from nodes
     planner: str
     analyzer: str
-    analyzer_decision: str
-    dev_1: str
-    dev_1_5: str
-    dev_2: str
-    cto_review: str
-    cto_review_decision: str
-    save: str
-    feedback_b01: str
+    dev1: str
+    dev2: str
+    dev3: str
+    summary: str
 
 class BaseNode(metaclass=ABCMeta):
     @abstractmethod
     def __call__(self, state: WorkState): pass
+
 
 @dataclass
 class NodeContainer:

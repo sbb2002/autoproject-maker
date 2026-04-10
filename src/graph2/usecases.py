@@ -1,7 +1,8 @@
 import logging
 from collections import deque
 from abc import *
-from entities import (
+
+from .entities import (
     WorkStateEntity as WSE,
     FeedbackContainerEntity as FCE,
     )

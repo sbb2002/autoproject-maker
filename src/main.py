@@ -1,7 +1,7 @@
-from pathlib import Path
+import logging
 from datetime import datetime
 
-from graph import workgraph
+from graph2 import workgraph
 from checkpoints import setup_checkpoint, configure_checkpoint
 from visualizer import plot_graph
 from logger import setup_logging
@@ -22,7 +22,11 @@ if __name__ == "__main__":
     ckpt_config = configure_checkpoint(ckpt, thread_id=f"Auto_Project_{prj_time}")
     
     # App Initialization
-    app = workgraph.app(config=ckpt_config)
+    try:
+        app = workgraph.compile(checkpointer=ckpt)
+    except ValueError as e:
+        logging.critical(e)
+        raise ValueError(e)
 
     # Visualization
     plot_graph(app, prj_time)

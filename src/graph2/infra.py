@@ -3,15 +3,15 @@ from collections import deque
 from datetime import datetime
 from pathlib import Path
 
-from entities import (
+from .entities import (
     WorkStateEntity as WSE,
     FeedbackContainerEntity as FCE,
 )
-from usecases import (
+from .usecases import (
     UsecaseNode, 
     FeedbackContainer
 )
-from utils import get_apikeys, get_llm_model, load_role_config
+from .utils import get_apikeys, get_llm_model, load_role_config
 
 
 # Load LLM's API keys
@@ -50,7 +50,7 @@ class QueryToLLMNode(UsecaseNode):
 
         try:
             # 프롬프트를 state에 맞춰 재구성
-            prompt = self.prompt.format(**state)
+            prompt = self.prompt.format(**state.model_dump())
             # 지정한 모델에 프롬프트 쿼리
             resp = self.model.invoke(prompt)
             # LLM 결과 반출 및 업데이트
@@ -97,15 +97,16 @@ class DecisionNode(UsecaseNode):
         decision_key = "decision." + state.current_step
 
         # 의사결정 로그
-        decision_msg = f"DecisionNode '{self.role}' was passed as '{decision_value}'."
+        decision_msg = f"DecisionNode '{decision_key}' was passed as '{decision_value}'."
         logging.info(decision_msg)
             
-        return {decision_key: decision_value}
+        # return {decision_key: decision_value}
+        return {}
 
     def report_until_now(self, state: WSE):
         print("\n", "=" * 50)
         print(f"\n\n[현재 단계 보고]\n\n")
-        for key, value in state.items():
+        for key, value in state.model_dump().items():
             print(f"<{key}>\n {value}\n")
         print("\n", "=" * 50)
 
@@ -251,7 +252,7 @@ class CancelNode(UsecaseNode):
 def create_feedback_container(max_memory: int = 10) -> FeedbackContainer:
     entity = FCE()
     return FeedbackContainer(
-        entity=entity, max_memory=max_memory)
+        fbc_entity=entity, max_memory=max_memory)
 
 fbc_human = create_feedback_container()
 fbc_llm = create_feedback_container()

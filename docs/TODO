@@ -60,3 +60,4 @@ vector-db로 저장하여 다음 단계에서 rag로 필요한 메서드/클래�
     - QTLN에서 FN 데이터가 있는지 체크하고 있으면 그걸 인젝션할 것
     - decision, feedback을 모두 접미사로 쓸 것. (*_decision -> decision.*)
         그냥 decision, feedback을 WSE에서 분리해서 별도의 container를 쓸까 싶음.
+    - 몇몇 골치아픈 변수는 os.environ을 통해 관리하는 법을 고려해봐야겠음.

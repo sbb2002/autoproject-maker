@@ -1,23 +1,25 @@
+from pydantic import BaseModel
 from dataclasses import dataclass, field
 from typing import TypedDict, Any
 from collections import deque
 from abc import *
 
 
-class WorkStateEntity(TypedDict):
+class WorkStateEntity(BaseModel):
     # 현재 단계 참조를 위한 변수
     current_step: str = ""
     
     # 그래프 결과 str
-    proposal: str
-    planner: str
-    analyzer: str
-    dev1: str
-    dev2: str
-    dev3: str
-    summary: str
+    proposal: str = ""
+    planner: str = ""
+    analyzer: str = ""
+    dev1: str = ""
+    dev2: str = ""
+    dev3: str = ""
+    summary: str = ""
 
     # 의사결정 관련변수
+
 
 # Feedback Dataclass
 @dataclass

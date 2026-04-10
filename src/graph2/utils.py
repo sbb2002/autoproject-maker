@@ -1,4 +1,5 @@
 import yaml
+import logging
 from pathlib import Path
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_anthropic import ChatAnthropic
@@ -28,7 +29,7 @@ def load_role_config(filename: str) -> dict:
         config: yaml 파일의 내용을 dict 형태로 반환.
     """
     current_path = Path(__file__)
-    role_path = current_path.parents[2] / 'prompts' / filename
+    role_path = current_path.parents[1] / 'roles' / filename
     with open(role_path, 'r', encoding='utf-8') as f:
         config = yaml.safe_load(f)
     return config
@@ -39,6 +40,7 @@ def get_llm_model(model: str):
     """지정된 모델을 불러오는 메서드."""
     if "gemini" in model.lower():
         try:
+            logging.info("")
             return ChatGoogleGenerativeAI(model=model)
         except:
             error_url = "https://ai.google.dev/gemini-api/docs/models"
@@ -53,6 +55,10 @@ def get_llm_model(model: str):
             raise Exception(error_msg)
     else:
         try:
+            if model.lower() == "ollama":
+                light_model_for_test = "fervent_mcclintock/Qwen2.5-Coder-0.5B-Instruct:Q4_K_M"
+                logging.info(f"Model `ollama` was detected. Set `{light_model_for_test}` as the default model.")
+                return ChatOllama(model=light_model_for_test)
             return ChatOllama(model=model)
         except:
             error_treat1 = "Please ask the ollama-server administrator."
